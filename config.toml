@@ -1,5 +1,4 @@
 baseURL = "https://andrewmidlane.github.io/fcaj-aws-auto-remediation-workshop"
-relativeURLs = true
 canonifyURLs = false
 defaultContentLanguage = "en"
 
