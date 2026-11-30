@@ -1,59 +1,27 @@
 ---
 title: "Worklog Tuần 4"
-date: 2024-01-01
-weight: 1
+date: 2026-10-09
+weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 4:
+* Nắm vững dịch vụ tính toán cốt lõi **Amazon EC2** (AMI, Instance Types, EBS Volumes, User Data).
+* Triển khai phương thức quản trị máy chủ an toàn không cần mở cổng SSH (Port 22) thông qua **AWS Systems Manager (SSM) Session Manager**.
+* Cấu hình thành công bộ VPC Interface Endpoints cho Systems Manager.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Các công việc đã triển khai trong tuần này:
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--- | :--- | :--- | :--- | :--- |
+| 2 | - Tìm hiểu các dòng máy chủ EC2 (General Purpose `t3`, Compute/Memory Optimized), vòng đời Instance và ổ đĩa lưu trữ EBS (`gp3`).<br>- Thực hành sử dụng EC2 User Data để tự động hóa cấu hình khi khởi chạy máy chủ. | 05/10/2026 | 05/10/2026 | <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html> |
+| 3 | - Phân tích nhược điểm bảo mật của mô hình Bastion Host và quản lý SSH Key Pair truyền thống.<br>- Nghiên cứu kiến trúc **AWS Systems Manager (SSM)** và yêu cầu của SSM Agent trên Amazon Linux 2023. | 06/10/2026 | 06/10/2026 | <https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html> |
+| 4 | - Tìm hiểu 3 Interface Endpoints bắt buộc để SSM hoạt động trong Private Subnet: `ssm`, `ssmmessages` và `ec2messages`.<br>- Cấu hình tham số `Enable DNS hostnames` trên VPC và `Private DNS Name` trên Endpoints. | 07/10/2026 | 07/10/2026 | <https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-create-vpc.html> |
+| 5 | - **Thực hành kết nối SSM không cần Internet:** Khởi chạy EC2 `t3.micro` trong Private Subnet (tắt Public IP, không tạo Key Pair, gắn `EC2-Observability-Role`).<br>- Tạo 3 SSM Interface Endpoints và kiểm tra trạng thái Managed Node trên Fleet Manager. | 08/10/2026 | 08/10/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| 6 | - Mở phiên kết nối **SSM Session Manager** trực tiếp trên trình duyệt, kiểm tra kết nối nội bộ và ghi nhận lịch sử phiên làm việc trên CloudTrail. | 09/10/2026 | 09/10/2026 | <https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html> |
 
 ### Kết quả đạt được tuần 4:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Khởi chạy và quản trị thành thạo máy chủ EC2 Amazon Linux 2023 nằm hoàn toàn trong Private Subnet.
+* Loại bỏ hoàn toàn cổng SSH (22) và Bastion Host bằng giải pháp SSM Session Manager kết hợp VPC Interface Endpoints.
+* Nắm vững cách xử lý lỗi kết nối SSM liên quan đến cấu hình DNS nội bộ (`Enable DNS hostnames`) và Security Group cổng HTTPS (443).

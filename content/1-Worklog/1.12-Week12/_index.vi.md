@@ -1,58 +1,27 @@
 ---
 title: "Worklog Tuần 12"
-date: 2024-01-01
-weight: 2
+date: 2026-12-14
+weight: 12
 chapter: false
-pre: " <b> 1.12 </b> "
+pre: " <b> 1.12. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
 ### Mục tiêu tuần 12:
+* Hoàn thiện toàn bộ nội dung báo cáo và tài liệu hướng dẫn kỹ thuật bằng **2 ngôn ngữ (Tiếng Việt & Tiếng Anh)** trên website.
+* Rà soát toàn bộ điều kiện nhận mộc thực tập (thời gian 3 tháng, số buổi lên văn phòng, 3 sự kiện, 3 bài blogs).
+* Xuất bản website lên **GitHub Pages** và nộp đầy đủ hồ sơ lên **FCAJ Portal** và **FCAJ Submission**.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Các công việc đã triển khai trong tuần này:
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--- | :--- | :--- | :--- | :--- |
+| 2 | - Tích hợp đầy đủ nội dung **Proposal** và hướng dẫn chi tiết **Workshop (5.1 → 5.6)** kèm toàn bộ ảnh chụp màn hình vào repository.<br>- Kiểm tra định dạng code block (JSON, Python, Bash) và hiển thị hình ảnh trên giao diện web. | 30/11/2026 | 02/12/2026 | <https://gohugo.io/content-management/shortcodes/> |
+| 3 | - Cập nhật đầy đủ **Worklog 12 tuần**, thông tin **03 sự kiện đã tham gia** kèm ảnh check-in, bảng **Tự đánh giá (Self-evaluation)** 8 tiêu chí và mục **Sharing & Feedback**. | 03/12/2026 | 05/12/2026 | Tài liệu hướng dẫn FCAJ |
+| 4 | - Rà soát chéo toàn bộ phiên bản tiếng Anh (`_index.md`) và tiếng Việt (`_index.vi.md`); kiểm tra nút chuyển đổi ngôn ngữ trên tất cả các trang đảm bảo không có liên kết lỗi. | 06/12/2026 | 08/12/2026 | Kiểm thử nội bộ |
+| 5 | - Đẩy mã nguồn lên GitHub, kích hoạt **GitHub Actions / GitHub Pages** để xuất bản website trực tuyến.<br>- Biên soạn tệp tóm tắt **`summary.md`** đóng gói cùng tệp sơ đồ gốc **`architecture.xml`**. | 09/12/2026 | 11/12/2026 | <https://docs.github.com/en/pages> |
+| 6 | - Nộp link Website Workshop & Báo cáo cá nhân lên **FCAJ Portal**; nộp tệp `summary.md` và `architecture.xml` lên **FCAJ Submission**; hoàn tất thủ tục tổng kết khóa thực tập 3 tháng. | 12/12/2026 | 14/12/2026 | Hệ thống FCAJ Portal |
 
 ### Kết quả đạt được tuần 12:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Xuất bản thành công Website Báo cáo Thực tập & Workshop kỹ thuật song ngữ Anh – Việt hoàn chỉnh, giao diện chuyên nghiệp, tái lập được 100%.
+* Đáp ứng trọn vẹn 100% tiêu chí đánh giá kỹ thuật và các điều kiện xác nhận hoàn thành thực tập của chương trình First Cloud AI Journey.
+* Nộp bài đúng hạn và hoàn tất xuất sắc kỳ thực tập 3 tháng tại AWS Vietnam.

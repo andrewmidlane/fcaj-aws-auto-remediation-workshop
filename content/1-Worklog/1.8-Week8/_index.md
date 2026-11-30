@@ -1,57 +1,27 @@
 ---
 title: "Week 8 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-06
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 8 Objectives:
+* Finalize the capstone Workshop topic: **"Automated Infrastructure Monitoring & Incident Remediation System on AWS"**.
+* Define the real-world problem statement, technical scope, and align the design with the **AWS Well-Architected Framework**.
+* Build a detailed monthly cost estimate using **AWS Pricing Calculator** and complete the **Proposal** document.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Tasks Implemented This Week:
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Day | Tasks | Start Date | Completion Date | References |
+| :--- | :--- | :--- | :--- | :--- |
+| Mon | - Analyzed real-world SME cloud operations challenges; defined the primary KPI of reducing Mean Time To Resolution (MTTR) to under 60 seconds.<br>- Selected the core AWS services required for the architecture. | 02/11/2026 | 02/11/2026 | <https://aws.amazon.com/architecture/well-architected/> |
+| Tue | - Evaluated the architecture against 4 core pillars: **Security** (Zero Public IP, Least Privilege), **Reliability** (Managed Serverless), **Cost Optimization** (VPC Endpoints vs. NAT GW), and **Operational Excellence**. | 03/11/2026 | 03/11/2026 | <https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html> |
+| Wed | - Used **AWS Pricing Calculator** (Region `ap-southeast-1`) to model 30-day operating costs for EC2 `t3.micro`, VPC Endpoints, CloudWatch, Lambda, and SNS.<br>- Mapped usage against AWS Free Tier allowances to achieve a $0.00/month lab footprint. | 04/11/2026 | 04/11/2026 | <https://calculator.aws/> |
+| Thu | - Defined the phased implementation timeline and constructed a technical risk register with concrete mitigation strategies. | 05/11/2026 | 05/11/2026 | FCAJ Program Guidelines |
+| Fri | - Authored the complete bilingual (English – Vietnamese) **Proposal** document, ensuring consistent cloud terminology. | 06/11/2026 | 06/11/2026 | <https://cloudjourney.awsstudygroup.com/> |
 
 ### Week 8 Achievements:
-
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Established a clear problem statement, measurable success criteria, and end-to-end architecture scope for the final Workshop.
+* Produced a detailed cost breakdown via AWS Pricing Calculator ($0.00/month within Free Tier; ~$10.27/month post-Free Tier).
+* Completed the bilingual Proposal covering all 7 mandatory sections required by FCAJ.

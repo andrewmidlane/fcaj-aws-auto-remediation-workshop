@@ -1,57 +1,26 @@
 ---
 title: "Week 6 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-10-23
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 6 Objectives:
+* Master observability with **Amazon CloudWatch**: Metrics, Logs, Alarms, and Dashboards.
+* Understand the distinction between hypervisor-level default metrics and OS-level telemetry.
+* Install and configure the **Amazon CloudWatch Agent** to collect memory, CPU, and system logs from a private EC2 instance.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Tasks Implemented This Week:
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Day | Tasks | Start Date | Completion Date | References |
+| :--- | :--- | :--- | :--- | :--- |
+| Mon | - Studied Amazon CloudWatch concepts: Namespaces, Metrics, Dimensions, and Log Groups/Streams.<br>- Analyzed why OS memory and disk metrics require an in-guest agent rather than hypervisor telemetry. | 19/10/2026 | 19/10/2026 | <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html> |
+| Tue | - Provisioned 2 additional VPC Interface Endpoints (`com.amazonaws.ap-southeast-1.logs` and `com.amazonaws.ap-southeast-1.monitoring`) for private telemetry ingestion.<br>- Verified `CloudWatchAgentServerPolicy` permissions on the EC2 IAM Role. | 20/10/2026 | 20/10/2026 | <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-and-interface-VPC.html> |
+| Wed | - **CloudWatch Agent Lab:** Installed `amazon-cloudwatch-agent` on Amazon Linux 2023.<br>- Authored a JSON configuration (`config.json`) collecting `mem_used_percent`, `cpu_usage_user`, and `/var/log/messages`. | 21/10/2026 | 21/10/2026 | <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/create-cloudwatch-agent-configuration-file.html> |
+| Thu | - Started the agent via `amazon-cloudwatch-agent-ctl` and verified metric ingestion under the `CWAgent` namespace.<br>- Configured a **7-day Log Retention** policy to optimize CloudWatch Logs storage costs. | 22/10/2026 | 22/10/2026 | <https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html> |
+| Fri | - Built a real-time **CloudWatch Dashboard** visualizing CPU and RAM trends and configured a **CloudWatch Alarm** evaluating a `75%` CPU threshold. | 23/10/2026 | 23/10/2026 | <https://cloudjourney.awsstudygroup.com/> |
 
 ### Week 6 Achievements:
-
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Built a private telemetry pipeline streaming OS-level metrics (CPU, Memory) and system logs to Amazon CloudWatch via VPC Interface Endpoints.
+* Created a real-time CloudWatch Dashboard and configured threshold alarms ready for event-driven remediation integration.

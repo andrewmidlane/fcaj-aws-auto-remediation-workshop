@@ -1,57 +1,27 @@
 ---
 title: "Week 4 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-10-09
+weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 4 Objectives:
+* Master core compute concepts on **Amazon EC2** (AMIs, Instance Types, EBS Volumes, User Data).
+* Implement secure remote server administration without open SSH ports (Port 22) via **AWS Systems Manager (SSM) Session Manager**.
+* Configure VPC Interface Endpoints required for private Systems Manager connectivity.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Tasks Implemented This Week:
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Day | Tasks | Start Date | Completion Date | References |
+| :--- | :--- | :--- | :--- | :--- |
+| Mon | - Studied EC2 instance families (General Purpose `t3`), instance lifecycle states, and EBS `gp3` storage volumes.<br>- Practiced automating bootstrap configurations using EC2 User Data scripts. | 05/10/2026 | 05/10/2026 | <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html> |
+| Tue | - Analyzed security drawbacks of traditional Bastion Hosts and static SSH key pair management.<br>- Studied **AWS Systems Manager (SSM)** architecture and SSM Agent requirements on Amazon Linux 2023. | 06/10/2026 | 06/10/2026 | <https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html> |
+| Wed | - Identified the 3 mandatory Interface Endpoints for private SSM connectivity: `ssm`, `ssmmessages`, and `ec2messages`.<br>- Enabled `DNS hostnames` on the VPC and `Private DNS Name` on each endpoint. | 07/10/2026 | 07/10/2026 | <https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-create-vpc.html> |
+| Thu | - **Zero-Internet SSM Lab:** Launched a `t3.micro` EC2 instance in a Private Subnet (no Public IP, no Key Pair, attached `EC2-Observability-Role`).<br>- Provisioned the 3 SSM Interface Endpoints and verified node registration in Fleet Manager. | 08/10/2026 | 08/10/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| Fri | - Connected to the private EC2 instance via browser-based **SSM Session Manager** and verified session logging in CloudTrail. | 09/10/2026 | 09/10/2026 | <https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html> |
 
 ### Week 4 Achievements:
-
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Provisioned and administered an Amazon Linux 2023 EC2 instance isolated inside a Private Subnet.
+* Eliminated open SSH ports (22) and Bastion Hosts using SSM Session Manager over VPC Interface Endpoints.
+* Gained hands-on troubleshooting experience with VPC DNS resolution and HTTPS (443) Security Group rules for AWS PrivateLink.

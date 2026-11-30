@@ -1,57 +1,27 @@
 ---
 title: "Week 10 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-11-20
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 10 Objectives:
+* Deploy the complete end-to-end architecture on the AWS Console (Region `ap-southeast-1`) and capture step-by-step screenshots.
+* Troubleshoot technical issues encountered inside an isolated Private Subnet environment.
+* Execute both load-based **Positive Testing** and permission-fault **Negative Testing**.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Tasks Implemented This Week:
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Day | Tasks | Start Date | Completion Date | References |
+| :--- | :--- | :--- | :--- | :--- |
+| Mon | - Provisioned `fcaj-lab-vpc`, `fcaj-private-subnet`, 3 Security Groups (`App-Server-SG`, `VPCE-SG`, `Quarantine-SG`), and 5 VPC Interface Endpoints.<br>- Captured annotated screenshots for the step-by-step lab guide. | 16/11/2026 | 16/11/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/> |
+| Tue | - Created 2 IAM Roles (`EC2-Observability-Role`, `Lambda-Remediation-Role`) and launched the private Amazon Linux 2023 EC2 instance.<br>- Verified browser-based access via **SSM Session Manager**. | 17/11/2026 | 17/11/2026 | <https://docs.aws.amazon.com/systems-manager/latest/userguide/> |
+| Wed | - **Troubleshooting:** Resolved `Curl error (28): Timeout` during `yum install` by attaching an **S3 Gateway Endpoint** (`com.amazonaws.ap-southeast-1.s3`) to the private Route Table.<br>- Installed `amazon-cloudwatch-agent` and `stress`. | 18/11/2026 | 18/11/2026 | <https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html> |
+| Thu | - Deployed SNS Topic `Security-Incident-Alerts`, Lambda function `AutoIsolateEC2Function` (Python 3.12), CloudWatch Alarm `CPU-High-Alert` (> 75%), and the linking EventBridge Rule. | 19/11/2026 | 19/11/2026 | <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html> |
+| Fri | - **End-to-End Validation:** Ran `stress --cpu 2 --timeout 180` on EC2; verified alarm breach within ~60s, automatic attachment of `Quarantine-SG`, and SNS email arrival. Executed a Negative Test revoking IAM permissions to verify `ClientError` handling. | 20/11/2026 | 20/11/2026 | <https://cloudjourney.awsstudygroup.com/> |
 
 ### Week 10 Achievements:
-
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Validated full end-to-end system execution on live AWS infrastructure, achieving automated containment in **< 60 seconds**.
+* Documented practical troubleshooting insights on pairing **S3 Gateway Endpoints** with **Interface Endpoints** in NAT-free VPCs.
+* Collected high-resolution visual evidence covering every implementation and validation step.

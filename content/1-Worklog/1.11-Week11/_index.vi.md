@@ -1,59 +1,27 @@
 ---
 title: "Worklog Tuần 11"
-date: 2024-01-01
-weight: 2
+date: 2026-11-27
+weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 11:
+* Quay hoàn chỉnh **Video Demo thực tế** minh chứng toàn bộ luồng hoạt động của hệ thống và dọn dẹp tài nguyên trên AWS.
+* Biên soạn và đăng tải đủ **03 bài Blogs kỹ thuật** lên nhóm cộng đồng **AWS Study Group**.
+* Bắt đầu dựng cấu trúc website báo cáo trên nền tảng **Hugo (`fcj-workshop-template`)**.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Các công việc đã triển khai trong tuần này:
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--- | :--- | :--- | :--- | :--- |
+| 2 | - Quay video màn hình (Live Demo) dài 4 phút trình bày sơ đồ kiến trúc, chạy lệnh `stress` trên SSM, theo dõi Alarm kích hoạt, kiểm tra Security Group bị cô lập và email cảnh báo.<br>- Upload video lên YouTube (Unlisted) và thực hiện quy trình **Clean-up** xóa sạch tài nguyên trên AWS Console. | 23/11/2026 | 23/11/2026 | Tài liệu hướng dẫn FCAJ |
+| 3 | - Biên soạn và đăng **Blog 1** lên nhóm AWS Study Group: *"Thay thế Bastion Host và cổng SSH truyền thống bằng AWS Systems Manager Session Manager trong Private Subnet"*. | 24/11/2026 | 24/11/2026 | <https://www.facebook.com/groups/awsstudygroupfcj> |
+| 4 | - Biên soạn và đăng **Blog 2** lên nhóm AWS Study Group: *"Giám sát chuyên sâu tài nguyên hệ điều hành (RAM/Disk) và Logs với Amazon CloudWatch Agent"*. | 25/11/2026 | 25/11/2026 | <https://www.facebook.com/groups/awsstudygroupfcj> |
+| 5 | - Biên soạn và đăng **Blog 3** lên nhóm AWS Study Group: *"Tối ưu hóa chi phí mạng trên AWS: Sử dụng VPC Endpoints thay cho NAT Gateway"*. | 26/11/2026 | 26/11/2026 | <https://www.facebook.com/groups/awsstudygroupfcj> |
+| 6 | - Clone repository `fcj-workshop-template` về VS Code, chuẩn hóa cây thư mục `content/`, cấu hình `config.toml` và chạy kiểm thử giao diện local qua `hugo server -D`. | 27/11/2026 | 27/11/2026 | <https://gohugo.io/documentation/> |
 
 ### Kết quả đạt được tuần 11:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Hoàn thành video minh chứng sản phẩm chạy thực tế sắc nét và đảm bảo hóa đơn AWS ở mức $0.00 sau khi dọn dẹp tài nguyên.
+* Đăng tải thành công đủ **03 bài Blogs chất lượng** lên cộng đồng AWS Study Group theo đúng quy định nhận mộc thực tập.
+* Dựng xong khung website Hugo đa ngôn ngữ trên máy cá nhân.

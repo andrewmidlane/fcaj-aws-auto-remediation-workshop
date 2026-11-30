@@ -1,57 +1,27 @@
 ---
 title: "Week 11 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-11-27
+weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 11 Objectives:
+* Record the end-to-end **Live Demo Video** showcasing system operation and perform complete AWS resource clean-up.
+* Write and publish **03 technical blog posts** to the **AWS Study Group** community.
+* Initialize the bilingual report website using **Hugo (`fcj-workshop-template`)**.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Tasks Implemented This Week:
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Day | Tasks | Start Date | Completion Date | References |
+| :--- | :--- | :--- | :--- | :--- |
+| Mon | - Recorded a 4-minute Live Demo video covering the architecture diagram, SSM `stress` test, CloudWatch Alarm trigger, automatic `Quarantine-SG` attachment, and SNS email alert.<br>- Uploaded the video to YouTube (Unlisted) and executed the full AWS Console **Clean-up** sequence. | 23/11/2026 | 23/11/2026 | FCAJ Program Guidelines |
+| Tue | - Authored and published **Blog 1** on AWS Study Group: *"Replacing Bastion Hosts and Open SSH Ports with AWS Systems Manager Session Manager in Private Subnets"*. | 24/11/2026 | 24/11/2026 | <https://www.facebook.com/groups/awsstudygroupfcj> |
+| Wed | - Authored and published **Blog 2** on AWS Study Group: *"Deep OS-Level Telemetry (Memory/Disk) and Log Collection with Amazon CloudWatch Agent"*. | 25/11/2026 | 25/11/2026 | <https://www.facebook.com/groups/awsstudygroupfcj> |
+| Thu | - Authored and published **Blog 3** on AWS Study Group: *"AWS Network Cost Optimization: Leveraging VPC Endpoints Instead of NAT Gateways"*. | 26/11/2026 | 26/11/2026 | <https://www.facebook.com/groups/awsstudygroupfcj> |
+| Fri | - Cloned `fcj-workshop-template` into VS Code, standardized the `content/` folder tree, configured `config.toml`, and previewed the local build with `hugo server -D`. | 27/11/2026 | 27/11/2026 | <https://gohugo.io/documentation/> |
 
 ### Week 11 Achievements:
-
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Produced a clear end-to-end live demo video and verified $0.00 ongoing AWS charges after clean-up.
+* Published all **03 required technical blogs** to the AWS Study Group community.
+* Configured a working local Hugo multi-language website structure.

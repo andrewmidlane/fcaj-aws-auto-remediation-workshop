@@ -1,108 +1,197 @@
 ---
-title: "Bản đề xuất"
-date: 2024-01-01
+title: "Proposal - Đề xuất Giải pháp"
+date: 2026-11-28
 weight: 2
+pre: "<b>2. </b>"
 chapter: false
-pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-Tại phần này, bạn cần tóm tắt các nội dung trong workshop mà bạn **dự tính** sẽ làm.
+### 1. Tổng quan bài toán & Giải pháp
 
-# IoT Weather Platform for Lab Research  
-## Giải pháp AWS Serverless hợp nhất cho giám sát thời tiết thời gian thực  
+Khi vận hành máy chủ trên AWS, các doanh nghiệp vừa và nhỏ (SMEs) có thể gặp một số vấn đề như CPU, RAM tăng cao bất thường hoặc máy chủ liên tục nhận các yêu cầu đăng nhập sai do bị dò mật khẩu (Brute-force). Những sự cố này có thể xảy ra vào bất kỳ thời điểm nào, kể cả ngoài giờ hành chính.
 
-### 1. Tóm tắt điều hành  
-IoT Weather Platform được thiết kế dành cho nhóm *ITea Lab* tại TP. Hồ Chí Minh nhằm nâng cao khả năng thu thập và phân tích dữ liệu thời tiết. Nền tảng hỗ trợ tối đa 5 trạm thời tiết, có khả năng mở rộng lên 10–15 trạm, sử dụng thiết bị biên Raspberry Pi kết hợp cảm biến ESP32 để truyền dữ liệu qua MQTT. Nền tảng tận dụng các dịch vụ AWS Serverless để cung cấp giám sát thời gian thực, phân tích dự đoán và tiết kiệm chi phí, với quyền truy cập giới hạn cho 5 thành viên phòng lab thông qua Amazon Cognito.  
+Nếu chỉ kiểm tra máy chủ bằng cách thủ công, quản trị viên có thể không phát hiện được sự cố ngay khi nó xảy ra. Điều này làm chậm quá trình xử lý và có thể ảnh hưởng đến hoạt động của hệ thống.
 
-### 2. Tuyên bố vấn đề  
-*Vấn đề hiện tại*  
-Các trạm thời tiết hiện tại yêu cầu thu thập dữ liệu thủ công, khó quản lý khi có nhiều trạm. Không có hệ thống tập trung cho dữ liệu hoặc phân tích thời gian thực, và các nền tảng bên thứ ba thường tốn kém và quá phức tạp.  
+Vì vậy, nhóm đề xuất xây dựng một hệ thống giám sát và tự động xử lý sự cố trên AWS (Automated Infrastructure Monitoring & Incident Remediation System).
 
-*Giải pháp*  
-Nền tảng sử dụng AWS IoT Core để tiếp nhận dữ liệu MQTT, AWS Lambda và API Gateway để xử lý, Amazon S3 để lưu trữ (bao gồm data lake), và AWS Glue Crawlers cùng các tác vụ ETL để trích xuất, chuyển đổi, tải dữ liệu từ S3 data lake sang một S3 bucket khác để phân tích. AWS Amplify với Next.js cung cấp giao diện web, và Amazon Cognito đảm bảo quyền truy cập an toàn. Tương tự như Thingsboard và CoreIoT, người dùng có thể đăng ký thiết bị mới và quản lý kết nối, nhưng nền tảng này hoạt động ở quy mô nhỏ hơn và phục vụ mục đích sử dụng nội bộ. Các tính năng chính bao gồm bảng điều khiển thời gian thực, phân tích xu hướng và chi phí vận hành thấp.  
+Hệ thống sẽ theo dõi tình trạng hoạt động của máy chủ, bao gồm CPU, RAM và nhật ký đăng nhập. Khi phát hiện dấu hiệu bất thường vượt quá ngưỡng đã cài đặt, hệ thống sẽ tự động thay đổi Security Group để cô lập máy chủ và gửi email thông báo cho quản trị viên.
 
-*Lợi ích và hoàn vốn đầu tư (ROI)*  
-Giải pháp tạo nền tảng cơ bản để các thành viên phòng lab phát triển một nền tảng IoT lớn hơn, đồng thời cung cấp nguồn dữ liệu cho những người nghiên cứu AI phục vụ huấn luyện mô hình hoặc phân tích. Nền tảng giảm bớt báo cáo thủ công cho từng trạm thông qua hệ thống tập trung, đơn giản hóa quản lý và bảo trì, đồng thời cải thiện độ tin cậy dữ liệu. Chi phí hàng tháng ước tính 0,66 USD (theo AWS Pricing Calculator), tổng cộng 7,92 USD cho 12 tháng. Tất cả thiết bị IoT đã được trang bị từ hệ thống trạm thời tiết hiện tại, không phát sinh chi phí phát triển thêm. Thời gian hoàn vốn 6–12 tháng nhờ tiết kiệm đáng kể thời gian thao tác thủ công.  
+### 2. Mục tiêu & Phạm vi
 
-### 3. Kiến trúc giải pháp  
-Nền tảng áp dụng kiến trúc AWS Serverless để quản lý dữ liệu từ 5 trạm dựa trên Raspberry Pi, có thể mở rộng lên 15 trạm. Dữ liệu được tiếp nhận qua AWS IoT Core, lưu trữ trong S3 data lake và xử lý bởi AWS Glue Crawlers và ETL jobs để chuyển đổi và tải vào một S3 bucket khác cho mục đích phân tích. Lambda và API Gateway xử lý bổ sung, trong khi Amplify với Next.js cung cấp bảng điều khiển được bảo mật bởi Cognito.  
+**Mục tiêu kỹ thuật:**
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+- Không sử dụng Public IP cho máy chủ và không mở cổng SSH (port 22) trực tiếp ra Internet.
+- Sử dụng AWS Systems Manager (SSM) Session Manager để truy cập và quản trị máy chủ.
+- Thu thập các chỉ số CPU, Memory và nhật ký đăng nhập từ file `/var/log/secure`.
+- Cấu hình CloudWatch để theo dõi tình trạng máy chủ và phát hiện các dấu hiệu bất thường.
+- Sử dụng AWS Lambda để tự động thay Security Group của máy chủ bị ảnh hưởng bằng `Quarantine-SG`, nhằm chặn các kết nối mạng khi xảy ra sự cố.
+- Sử dụng Amazon SNS để gửi email thông báo cho quản trị viên.
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+**Tiêu chí hoàn thành:**
 
-*Dịch vụ AWS sử dụng*  
-- *AWS IoT Core*: Tiếp nhận dữ liệu MQTT từ 5 trạm, mở rộng lên 15.  
-- *AWS Lambda*: Xử lý dữ liệu và kích hoạt Glue jobs (2 hàm).  
-- *Amazon API Gateway*: Giao tiếp với ứng dụng web.  
-- *Amazon S3*: Lưu trữ dữ liệu thô (data lake) và dữ liệu đã xử lý (2 bucket).  
-- *AWS Glue*: Crawlers lập chỉ mục dữ liệu, ETL jobs chuyển đổi và tải dữ liệu.  
-- *AWS Amplify*: Lưu trữ giao diện web Next.js.  
-- *Amazon Cognito*: Quản lý quyền truy cập cho người dùng phòng lab.  
+- Hệ thống phát hiện được tình trạng bất thường thông qua các chỉ số giám sát.
+- Lambda thực hiện được việc thay đổi Security Group để cô lập máy chủ.
+- Email cảnh báo được gửi đến quản trị viên.
+- Thời gian phản hồi mục tiêu dưới 60 giây kể từ khi kích hoạt kịch bản kiểm thử.
 
-*Thiết kế thành phần*  
-- *Thiết bị biên*: Raspberry Pi thu thập và lọc dữ liệu cảm biến, gửi tới IoT Core.  
-- *Tiếp nhận dữ liệu*: AWS IoT Core nhận tin nhắn MQTT từ thiết bị biên.  
-- *Lưu trữ dữ liệu*: Dữ liệu thô lưu trong S3 data lake; dữ liệu đã xử lý lưu ở một S3 bucket khác.  
-- *Xử lý dữ liệu*: AWS Glue Crawlers lập chỉ mục dữ liệu; ETL jobs chuyển đổi để phân tích.  
-- *Giao diện web*: AWS Amplify lưu trữ ứng dụng Next.js cho bảng điều khiển và phân tích thời gian thực.  
-- *Quản lý người dùng*: Amazon Cognito giới hạn 5 tài khoản hoạt động.  
+### 3. Vấn đề cần giải quyết
 
-### 4. Triển khai kỹ thuật  
-*Các giai đoạn triển khai*  
-Dự án gồm 2 phần — thiết lập trạm thời tiết biên và xây dựng nền tảng thời tiết — mỗi phần trải qua 4 giai đoạn:  
-1. *Nghiên cứu và vẽ kiến trúc*: Nghiên cứu Raspberry Pi với cảm biến ESP32 và thiết kế kiến trúc AWS Serverless (1 tháng trước kỳ thực tập).  
-2. *Tính toán chi phí và kiểm tra tính khả thi*: Sử dụng AWS Pricing Calculator để ước tính và điều chỉnh (Tháng 1).  
-3. *Điều chỉnh kiến trúc để tối ưu chi phí/giải pháp*: Tinh chỉnh (ví dụ tối ưu Lambda với Next.js) để đảm bảo hiệu quả (Tháng 2).  
-4. *Phát triển, kiểm thử, triển khai*: Lập trình Raspberry Pi, AWS services với CDK/SDK và ứng dụng Next.js, sau đó kiểm thử và đưa vào vận hành (Tháng 2–3).  
+**1. Rủi ro khi mở cổng quản trị máy chủ**
 
-*Yêu cầu kỹ thuật*  
-- *Trạm thời tiết biên*: Cảm biến (nhiệt độ, độ ẩm, lượng mưa, tốc độ gió), vi điều khiển ESP32, Raspberry Pi làm thiết bị biên. Raspberry Pi chạy Raspbian, sử dụng Docker để lọc dữ liệu và gửi 1 MB/ngày/trạm qua MQTT qua Wi-Fi.  
-- *Nền tảng thời tiết*: Kiến thức thực tế về AWS Amplify (lưu trữ Next.js), Lambda (giảm thiểu do Next.js xử lý), AWS Glue (ETL), S3 (2 bucket), IoT Core (gateway và rules), và Cognito (5 người dùng). Sử dụng AWS CDK/SDK để lập trình (ví dụ IoT Core rules tới S3). Next.js giúp giảm tải Lambda cho ứng dụng web fullstack.  
+Việc mở port 22 (SSH) trực tiếp ra Internet khiến máy chủ có thể trở thành mục tiêu của các cuộc tấn công dò mật khẩu. Ngoài ra, nếu lưu Access Key trực tiếp trên máy chủ thì thông tin này có thể bị lộ khi máy chủ bị xâm nhập.
 
-### 5. Lộ trình & Mốc triển khai  
-- *Trước thực tập (Tháng 0)*: 1 tháng lên kế hoạch và đánh giá trạm cũ.  
-- *Thực tập (Tháng 1–3)*:  
-    - Tháng 1: Học AWS và nâng cấp phần cứng.  
-    - Tháng 2: Thiết kế và điều chỉnh kiến trúc.  
-    - Tháng 3: Triển khai, kiểm thử, đưa vào sử dụng.  
-- *Sau triển khai*: Nghiên cứu thêm trong vòng 1 năm.  
+**2. Khó phát hiện sự cố kịp thời**
 
-### 6. Ước tính ngân sách  
-Có thể xem chi phí trên [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01)  
-Hoặc tải [tệp ước tính ngân sách](../attachments/budget_estimation.pdf).  
+Các vấn đề như CPU tăng cao, đăng nhập thất bại nhiều lần có thể xảy ra ngoài giờ làm việc. Quản trị viên không thể liên tục theo dõi máy chủ 24/7 để xử lý ngay khi có vấn đề. Vì vậy, cần có cơ chế giám sát và xử lý tự động.
 
-*Chi phí hạ tầng*  
-- AWS Lambda: 0,00 USD/tháng (1.000 request, 512 MB lưu trữ).  
-- S3 Standard: 0,15 USD/tháng (6 GB, 2.100 request, 1 GB quét).  
-- Truyền dữ liệu: 0,02 USD/tháng (1 GB vào, 1 GB ra).  
-- AWS Amplify: 0,35 USD/tháng (256 MB, request 500 ms).  
-- Amazon API Gateway: 0,01 USD/tháng (2.000 request).  
-- AWS Glue ETL Jobs: 0,02 USD/tháng (2 DPU).  
-- AWS Glue Crawlers: 0,07 USD/tháng (1 crawler).  
-- MQTT (IoT Core): 0,08 USD/tháng (5 thiết bị, 45.000 tin nhắn).  
+**3. Chi phí sử dụng hạ tầng**
 
-*Tổng*: 0,7 USD/tháng, 8,40 USD/12 tháng  
-- *Phần cứng*: 265 USD một lần (Raspberry Pi 5 và cảm biến).  
+Khi đặt máy chủ trong Private Subnet, việc kết nối đến các dịch vụ bên ngoài thường cần sử dụng NAT Gateway. Chi phí của dịch vụ này có thể khá cao đối với một dự án nhỏ hoặc môi trường chỉ dùng để thực hành. Nhóm sẽ sử dụng VPC Interface Endpoints để kết nối đến các dịch vụ AWS cần thiết mà không phải triển khai NAT Gateway.
 
-### 7. Đánh giá rủi ro  
-*Ma trận rủi ro*  
-- Mất mạng: Ảnh hưởng trung bình, xác suất trung bình.  
-- Hỏng cảm biến: Ảnh hưởng cao, xác suất thấp.  
-- Vượt ngân sách: Ảnh hưởng trung bình, xác suất thấp.  
+### 4. Kiến trúc giải pháp sơ bộ
 
-*Chiến lược giảm thiểu*  
-- Mạng: Lưu trữ cục bộ trên Raspberry Pi với Docker.  
-- Cảm biến: Kiểm tra định kỳ, dự phòng linh kiện.  
-- Chi phí: Cảnh báo ngân sách AWS, tối ưu dịch vụ.  
+Hệ thống dự kiến triển khai tại Region Singapore (`ap-southeast-1`) và sử dụng 5 nhóm dịch vụ AWS chính:
 
-*Kế hoạch dự phòng*  
-- Quay lại thu thập thủ công nếu AWS gặp sự cố.  
-- Sử dụng CloudFormation để khôi phục cấu hình liên quan đến chi phí.  
+- **Amazon VPC:**
+  - Tạo VPC và Private Subnet để đặt máy chủ EC2.
+  - Cấu hình VPC Interface Endpoints để kết nối đến các dịch vụ AWS.
+  - Sử dụng các Endpoint cho SSM, CloudWatch Logs và CloudWatch Monitoring để không cần NAT Gateway.
 
-### 8. Kết quả kỳ vọng  
-*Cải tiến kỹ thuật*: Dữ liệu và phân tích thời gian thực thay thế quy trình thủ công. Có thể mở rộng tới 10–15 trạm.  
-*Giá trị dài hạn*: Nền tảng dữ liệu 1 năm cho nghiên cứu AI, có thể tái sử dụng cho các dự án tương lai.
+- **Amazon EC2 & AWS Systems Manager (SSM):**
+  - EC2 được sử dụng làm máy chủ chạy ứng dụng và là đối tượng cần giám sát.
+  - Sử dụng SSM Session Manager để truy cập và quản trị máy chủ.
+  - Không cần mở cổng SSH trực tiếp ra Internet.
+
+- **Amazon CloudWatch:**
+  - Cài đặt CloudWatch Agent trên EC2 để thu thập CPU, Memory và nhật ký hệ điều hành.
+  - Gửi dữ liệu về CloudWatch Metrics và CloudWatch Logs.
+  - Tạo CloudWatch Alarm để phát hiện khi các chỉ số vượt quá ngưỡng đã thiết lập.
+
+- **AWS Lambda:**
+  - Viết hàm xử lý bằng Python và sử dụng thư viện `boto3`.
+  - Nhận sự kiện khi CloudWatch Alarm chuyển sang trạng thái `ALARM`.
+  - Thực hiện thay đổi Security Group của máy chủ sang `Quarantine-SG`.
+
+- **Amazon SNS:**
+  - Tạo SNS Topic để nhận thông báo từ quy trình xử lý.
+  - Gửi email cảnh báo đến địa chỉ email của quản trị viên.
+
+![Sơ đồ kiến trúc sơ bộ](/images/2-proposal/architecture-overview.png)
+
+### 5. Kế hoạch & Timeline thực hiện
+
+Dự án dự kiến thực hiện trong 6 tuần, chia thành 4 giai đoạn:
+
+**Giai đoạn 1: Khảo sát và thiết kế kiến trúc (Tuần 7 – 8)**
+
+- Tìm hiểu yêu cầu và xác định các vấn đề cần giải quyết.
+- Tìm hiểu các dịch vụ AWS sẽ sử dụng.
+- Thiết kế mô hình mạng và kiến trúc tổng thể.
+- Vẽ sơ đồ hệ thống bằng draw.io.
+- Kết quả: Bản Proposal và file `architecture.xml`.
+
+**Giai đoạn 2: Xây dựng hạ tầng và cấu hình giám sát (Tuần 9)**
+
+- Tạo VPC và Private Subnet.
+- Cấu hình các VPC Endpoints cần thiết.
+- Tạo IAM Roles và phân quyền cho các dịch vụ.
+- Khởi tạo EC2 và cấu hình SSM.
+- Cài đặt CloudWatch Agent để thu thập dữ liệu.
+- Kết quả: Hạ tầng AWS và chức năng giám sát cơ bản.
+
+**Giai đoạn 3: Xây dựng chức năng tự động xử lý sự cố (Tuần 10)**
+
+- Viết hàm AWS Lambda bằng Python.
+- Tạo SNS Topic và cấu hình email nhận thông báo.
+- Thiết lập CloudWatch Alarm.
+- Kết nối Alarm với Lambda để thực hiện cô lập máy chủ.
+- Kiểm tra hoạt động của từng thành phần.
+- Kết quả: Chức năng tự động cô lập máy chủ và gửi email cảnh báo.
+
+**Giai đoạn 4: Kiểm thử và hoàn thiện dự án (Tuần 11 – 12)**
+
+- Tạo tình huống giả lập quá tải CPU.
+- Kiểm tra khả năng phát hiện các lần đăng nhập SSH thất bại.
+- Kiểm tra chức năng thay đổi Security Group.
+- Đo thời gian từ lúc phát hiện sự cố đến khi gửi cảnh báo.
+- Quay video demo hệ thống.
+- Viết 03 bài Blog và hoàn thiện báo cáo song ngữ.
+- Kết quả: Website Workshop, video demo và báo cáo hoàn chỉnh.
+
+### 6. Dự toán ngân sách & chi phí (Cost Estimation)
+
+Nhóm dự kiến sử dụng các dịch vụ AWS trong 30 ngày tại Region Singapore (`ap-southeast-1`). Chi phí được ước tính dựa trên cấu hình dự kiến và tham khảo từ AWS Pricing Calculator.
+
+**1. Amazon EC2**
+
+- Số lượng: 1 máy chủ `t3.micro`.
+- Thời gian sử dụng: 730 giờ/tháng.
+- Dung lượng ổ đĩa: 8GB EBS gp3.
+- Chi phí Free Tier dự kiến: $0.00 (nếu đủ điều kiện và nằm trong hạn mức).
+- Chi phí sau Free Tier theo dự toán ban đầu: $8.47/tháng.
+
+**2. Amazon VPC**
+
+- Sử dụng 1 VPC cùng các Subnet và Security Group.
+- Không triển khai NAT Gateway.
+- Chi phí cho các thành phần VPC cơ bản: $0.00/tháng.
+- VPC Interface Endpoints có thể phát sinh thêm chi phí tùy số lượng và thời gian sử dụng.
+
+**3. Amazon CloudWatch**
+
+- Sử dụng 5 Custom Metrics.
+- Tạo 1 CloudWatch Alarm.
+- Dung lượng log dự kiến: 1GB/tháng.
+- Chi phí Free Tier dự kiến: $0.00 nếu nằm trong hạn mức.
+- Chi phí sau Free Tier theo dự toán ban đầu: $1.80/tháng.
+
+**4. AWS Lambda**
+
+- Số lần thực thi dự kiến: 100 lần/tháng.
+- Bộ nhớ cấu hình: 128MB.
+- Thời gian chạy dự kiến: 1 giây/lần.
+- Chi phí dự kiến: $0.00/tháng nếu nằm trong hạn mức miễn phí.
+
+**5. Amazon SNS**
+
+- Số lượng email thông báo dự kiến: 100 email/tháng.
+- Chi phí dự kiến: $0.00/tháng theo hạn mức miễn phí được giả định.
+
+**Tổng chi phí dự kiến:**
+
+- Khi sử dụng Free Tier: Khoảng $0.00/tháng theo dự toán ban đầu.
+- Khi không sử dụng Free Tier: Khoảng $10.27/tháng theo dự toán ban đầu.
+
+Nhóm sẽ theo dõi chi phí trong quá trình triển khai và xóa những tài nguyên không còn sử dụng sau khi hoàn thành kiểm thử.
+
+### 7. Rủi ro & Phương án giảm thiểu
+
+**1. EC2 trong Private Subnet không gửi được dữ liệu lên CloudWatch**
+
+- Mức độ ảnh hưởng: Cao.
+- Nguyên nhân: Cấu hình thiếu VPC Endpoints, sai Security Group hoặc IAM Role chưa được cấp đủ quyền.
+- Phương án xử lý:
+  - Kiểm tra các VPC Endpoints cần thiết gồm `monitoring`, `logs`, `ssm`, `ssmmessages`, `ec2messages`.
+  - Bật `Private DNS Name` cho các Endpoint.
+  - Kiểm tra Security Group của EC2 và các Endpoint.
+  - Kiểm tra IAM Role được gắn với EC2.
+  - Kiểm tra trạng thái hoạt động của CloudWatch Agent.
+
+**2. Cảnh báo sai dẫn đến cô lập nhầm máy chủ (False Positive)**
+
+- Mức độ ảnh hưởng: Trung bình.
+- Nguyên nhân: Ngưỡng cảnh báo được đặt quá thấp hoặc CPU tăng cao trong thời gian ngắn do hoạt động bình thường của máy chủ.
+- Phương án xử lý:
+  - Điều chỉnh ngưỡng cảnh báo dựa trên mức sử dụng tài nguyên thực tế.
+  - Cấu hình `Datapoints to Alarm` là `2 out of 2` để yêu cầu hai chu kỳ liên tiếp ghi nhận bất thường.
+  - Kiểm thử nhiều tình huống trước khi bật chức năng cô lập tự động.
+
+**3. Phát sinh chi phí ngoài dự kiến**
+
+- Mức độ ảnh hưởng: Thấp.
+- Nguyên nhân: Các dịch vụ vẫn hoạt động sau khi kết thúc kiểm thử hoặc có những khoản phí chưa được tính trong dự toán.
+- Phương án xử lý:
+  - Thiết lập AWS Budgets với mức cảnh báo 1 USD.
+  - Kiểm tra chi phí thường xuyên trong AWS Billing.
+  - Xóa EC2, VPC Endpoints và các tài nguyên không còn sử dụng sau khi demo.
+  - Kiểm tra lại các dịch vụ đang hoạt động để tránh tiếp tục phát sinh chi phí.

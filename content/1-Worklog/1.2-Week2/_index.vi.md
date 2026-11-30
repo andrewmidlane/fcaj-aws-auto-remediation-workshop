@@ -1,59 +1,27 @@
 ---
 title: "Worklog Tuần 2"
-date: 2024-01-01
-weight: 1
+date: 2026-09-25
+weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 2:
+* Nắm vững cơ chế phân quyền của AWS IAM (Users, Groups, Roles, Policies) và nguyên tắc đặc quyền tối thiểu (Least Privilege).
+* Hiểu cách thức cấp quyền tạm thời thông qua AWS Security Token Service (STS) thay thế cho Access Key tĩnh.
+* Thực hành viết Custom IAM Policy định dạng JSON và kiểm thử phân quyền bằng IAM Policy Simulator.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Các công việc đã triển khai trong tuần này:
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--- | :--- | :--- | :--- | :--- |
+| 2 | - Nghiên cứu cấu trúc JSON của IAM Policy: Effect, Principal, Action, Resource và Condition.<br>- Phân biệt sự khác nhau giữa AWS Managed Policy, Customer Managed Policy và Inline Policy. | 21/09/2026 | 21/09/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html> |
+| 3 | - Tìm hiểu cơ chế IAM Roles và Trust Policy (AssumeRole) cho các dịch vụ AWS (EC2, Lambda).<br>- Phân tích rủi ro bảo mật khi lưu trữ Access Key/Secret Key trực tiếp trong mã nguồn hoặc máy chủ. | 22/09/2026 | 22/09/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html> |
+| 4 | - **Thực hành viết Custom Policy:** Xây dựng bộ quyền giới hạn chỉ cho phép thao tác đọc/ghi trên một tài nguyên chỉ định theo ARN.<br>- Sử dụng **IAM Policy Simulator** để kiểm tra các trường hợp được phép (Allowed) và bị từ chối (Explicit Deny). | 23/09/2026 | 23/09/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html> |
+| 5 | - Tìm hiểu cơ chế giám sát hành vi gọi API bằng **AWS CloudTrail**.<br>- Kiểm tra lịch sử các sự kiện `AssumeRole` và thay đổi quyền IAM trong mục Event History. | 24/09/2026 | 24/09/2026 | <https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html> |
+| 6 | - **Thực hành tổng hợp:** Tạo cặp IAM Role tách biệt chuẩn bị cho kiến trúc dự án (`EC2-Observability-Role` và `Lambda-Remediation-Role`) tuân thủ nguyên tắc Least Privilege. | 25/09/2026 | 25/09/2026 | <https://cloudjourney.awsstudygroup.com/> |
 
 ### Kết quả đạt được tuần 2:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Hiểu rõ luồng đánh giá phân quyền (Policy Evaluation Logic) của AWS IAM và lý do *Explicit Deny* luôn được ưu tiên cao nhất.
+* Tự viết và kiểm thử thành công các file JSON Policy giới hạn phạm vi hành động (`Action`) và tài nguyên (`Resource`).
+* Nắm vững phương pháp dùng IAM Instance Profile và Execution Role để loại bỏ hoàn toàn việc hard-code thông tin xác thực.

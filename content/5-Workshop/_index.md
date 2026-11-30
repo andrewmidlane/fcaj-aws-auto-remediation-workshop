@@ -1,31 +1,14 @@
 ---
-title: "Workshop"
-date: 2024-01-01
-weight: 5
+title: "5.6 Live Product Demo"
+date: 2026-11-30
+weight: 6
+pre: "<b>5.6 </b>"
 chapter: false
-pre: " <b> 5. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# Secure Hybrid Access to S3 using VPC Endpoints
+### End-to-End Live Demonstration Video
 
-#### Overview
+The video below demonstrates the complete automated incident response workflow: inspecting the private subnet architecture, running a live CPU `stress` load test via SSM Session Manager, observing the CloudWatch Alarm state change, and verifying automatic Security Group quarantine alongside SNS email notification.
 
-**AWS PrivateLink** provides private connectivity to AWS services from VPCs and your on-premises networks, without exposing your traffic to the Public Internet.
-
-In this lab, you will learn how to create, configure, and test VPC endpoints that enable your workloads to reach AWS services without traversing the Public Internet.
-
-You will create two types of endpoints to access Amazon S3: a Gateway VPC endpoint, and an Interface VPC endpoint. These two types of VPC endpoints offer different benefits depending on if you are accessing Amazon S3 from the cloud or your on-premises location
-+ **Gateway** - Create a gateway endpoint to send traffic to Amazon S3 or DynamoDB using private IP addresses.You route traffic from your VPC to the gateway endpoint using route tables.
-+ **Interface** - Create an interface endpoint to send traffic to endpoint services that use a Network Load Balancer to distribute traffic. Traffic destined for the endpoint service is resolved using DNS.
-
-#### Content
-
-1. [Workshop overview](5.1-Workshop-overview)
-2. [Prerequiste](5.2-Prerequiste/)
-3. [Access S3 from VPC](5.3-S3-vpc/)
-4. [Access S3 from On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (Bonus)](5.5-Policy/)
-6. [Clean up](5.6-Cleanup/)
+* **Demo Video Link (YouTube):** [Watch Automated Incident Remediation Demo on AWS](https://youtu.be/YaazxQ7k64Y)
+* **Source Code & Report Repository:** [GitHub Repository](https://github.com/YOUR_USERNAME/YOUR_REPO_NAME)

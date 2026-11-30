@@ -1,59 +1,27 @@
 ---
 title: "Worklog Tuần 10"
-date: 2024-01-01
-weight: 2
+date: 2026-11-20
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 10:
+* Triển khai thực tế toàn bộ hệ thống end-to-end trên AWS Console (Region `ap-southeast-1`) và chụp ảnh minh chứng từng bước.
+* Khắc phục các sự cố kỹ thuật phát sinh trong quá trình triển khai trên môi trường Private Subnet cô lập.
+* Thực hiện kiểm thử chịu tải (**Positive Test**) và kiểm thử xử lý ngoại lệ (**Negative Test**).
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Các công việc đã triển khai trong tuần này:
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--- | :--- | :--- | :--- | :--- |
+| 2 | - Khởi tạo `fcaj-lab-vpc`, `fcaj-private-subnet`, 3 Security Groups (`App-Server-SG`, `VPCE-SG`, `Quarantine-SG`) và 5 VPC Interface Endpoints.<br>- Chụp ảnh màn hình từng bước cấu hình phục vụ tài liệu hướng dẫn. | 16/11/2026 | 16/11/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/> |
+| 3 | - Tạo 2 IAM Roles (`EC2-Observability-Role`, `Lambda-Remediation-Role`) và khởi chạy EC2 Amazon Linux 2023 trong Private Subnet.<br>- Kết nối thành công qua **SSM Session Manager**. | 17/11/2026 | 17/11/2026 | <https://docs.aws.amazon.com/systems-manager/latest/userguide/> |
+| 4 | - **Xử lý sự cố (Troubleshooting):** Khắc phục lỗi `Curl error (28): Timeout` khi chạy `yum install` trên EC2 bằng cách bổ sung **S3 Gateway Endpoint** (`com.amazonaws.ap-southeast-1.s3`) vào Route Table.<br>- Cài đặt thành công `amazon-cloudwatch-agent` và công cụ `stress`. | 18/11/2026 | 18/11/2026 | <https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html> |
+| 5 | - Triển khai SNS Topic `Security-Incident-Alerts`, hàm Lambda `AutoIsolateEC2Function` (Python 3.12), CloudWatch Alarm `CPU-High-Alert` (> 75%) và EventBridge Rule kết nối. | 19/11/2026 | 19/11/2026 | <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html> |
+| 6 | - **Kiểm thử toàn diện (Testing & Validation):** Chạy lệnh `stress --cpu 2 --timeout 180` trên EC2; xác nhận Alarm chuyển đỏ sau ~60s, EC2 tự động đổi sang `Quarantine-SG` và nhận Email cảnh báo tức thì. Thực hiện thêm Negative Test thu hồi quyền IAM để kiểm tra bắt lỗi `ClientError`. | 20/11/2026 | 20/11/2026 | <https://cloudjourney.awsstudygroup.com/> |
 
 ### Kết quả đạt được tuần 10:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Hệ thống vận hành trơn tru end-to-end trên môi trường AWS thực tế, đáp ứng tiêu chí phản ứng và cô lập sự cố trong **< 60 giây**.
+* Rút ra bài học thực tiễn quan trọng về việc kết hợp **S3 Gateway Endpoint** với **Interface Endpoints** cho hạ tầng Private Subnet không có NAT Gateway.
+* Thu thập đầy đủ bộ ảnh chụp màn hình sắc nét cho toàn bộ các bước triển khai và kiểm thử.

@@ -1,115 +1,199 @@
 ---
-title: "Proposal"
-date: 2024-01-01
+title: "Proposal - Solution Architecture"
+date: 2026-11-28
 weight: 2
+pre: "<b>2. </b>"
 chapter: false
-pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-In this section, you need to summarize the contents of the workshop that you **plan** to conduct.
+### 1. Problem Statement & Proposed Solution
 
-# IoT Weather Platform for Lab Research
-## A Unified AWS Serverless Solution for Real-Time Weather Monitoring
+When running servers on AWS, small and medium-sized enterprises (SMEs) may face problems such as high CPU or Memory usage, as well as repeated failed login attempts caused by brute-force attacks. These issues can happen at any time, including outside normal working hours.
 
-### 1. Executive Summary
-The IoT Weather Platform is designed for the ITea Lab team in Ho Chi Minh City to enhance weather data collection and analysis. It supports up to 5 weather stations, with potential scalability to 10-15, utilizing Raspberry Pi edge devices with ESP32 sensors to transmit data via MQTT. The platform leverages AWS Serverless services to deliver real-time monitoring, predictive analytics, and cost efficiency, with access restricted to 5 lab members via Amazon Cognito.
+If administrators only rely on manual monitoring, they may not notice a problem as soon as it happens. This can delay the response and affect the availability of services.
 
-### 2. Problem Statement
-### What’s the Problem?
-Current weather stations require manual data collection, becoming unmanageable with multiple units. There is no centralized system for real-time data or analytics, and third-party platforms are costly and overly complex.
+To address these issues, the project proposes building an **Automated Infrastructure Monitoring & Incident Remediation System on AWS**.
 
-### The Solution
-The platform uses AWS IoT Core to ingest MQTT data, AWS Lambda and API Gateway for processing, Amazon S3 for storage (including a data lake), and AWS Glue Crawlers and ETL jobs to extract, transform, and load data from the S3 data lake to another S3 bucket for analysis. AWS Amplify with Next.js provides the web interface, and Amazon Cognito ensures secure access. Similar to Thingsboard and CoreIoT, users can register new devices and manage connections, though this platform operates on a smaller scale and is designed for private use. Key features include real-time dashboards, trend analysis, and low operational costs.
+The system will monitor server resources, including CPU and Memory usage, and collect authentication logs from the operating system. When an abnormal condition is detected, the system will automatically change the instance's Security Group to isolate it from network traffic and send an email notification to the administrator.
 
-### Benefits and Return on Investment
-The solution establishes a foundational resource for lab members to develop a larger IoT platform, serving as a study resource, and provides a data foundation for AI enthusiasts for model training or analysis. It reduces manual reporting for each station via a centralized platform, simplifying management and maintenance, and improves data reliability. Monthly costs are $0.66 USD per the AWS Pricing Calculator, with a 12-month total of $7.92 USD. All IoT equipment costs are covered by the existing weather station setup, eliminating additional development expenses. The break-even period of 6-12 months is achieved through significant time savings from reduced manual work.
+### 2. Objectives & Scope
 
-### 3. Solution Architecture
-The platform employs a serverless AWS architecture to manage data from 5 Raspberry Pi-based stations, scalable to 15. Data is ingested via AWS IoT Core, stored in an S3 data lake, and processed by AWS Glue Crawlers and ETL jobs to transform and load it into another S3 bucket for analysis. Lambda and API Gateway handle additional processing, while Amplify with Next.js hosts the dashboard, secured by Cognito. The architecture is detailed below:
+**Technical Objectives:**
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+- Avoid assigning a Public IP address to the server and do not expose SSH port 22 directly to the Internet.
+- Use AWS Systems Manager (SSM) Session Manager to access and manage the EC2 instance.
+- Collect CPU, Memory metrics and authentication logs from `/var/log/secure`.
+- Configure CloudWatch to monitor the server and detect unusual activities.
+- Use AWS Lambda to replace the affected instance's Security Group with `Quarantine-SG` when an incident is detected.
+- Use Amazon SNS to send email notifications to the administrator.
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+**Success Criteria:**
 
-### AWS Services Used
-- **AWS IoT Core**: Ingests MQTT data from 5 stations, scalable to 15.
-- **AWS Lambda**: Processes data and triggers Glue jobs (two functions).
-- **Amazon API Gateway**: Facilitates web app communication.
-- **Amazon S3**: Stores raw data in a data lake and processed outputs (two buckets).
-- **AWS Glue**: Crawlers catalog data, and ETL jobs transform and load it.
-- **AWS Amplify**: Hosts the Next.js web interface.
-- **Amazon Cognito**: Secures access for lab users.
+- The system can detect abnormal conditions through the collected monitoring data.
+- AWS Lambda can successfully change the instance's Security Group to isolate it.
+- An alert email is delivered to the administrator.
+- The target response time is under 60 seconds after starting the test scenario.
 
-### Component Design
-- **Edge Devices**: Raspberry Pi collects and filters sensor data, sending it to IoT Core.
-- **Data Ingestion**: AWS IoT Core receives MQTT messages from the edge devices.
-- **Data Storage**: Raw data is stored in an S3 data lake; processed data is stored in another S3 bucket.
-- **Data Processing**: AWS Glue Crawlers catalog the data, and ETL jobs transform it for analysis.
-- **Web Interface**: AWS Amplify hosts a Next.js app for real-time dashboards and analytics.
-- **User Management**: Amazon Cognito manages user access, allowing up to 5 active accounts.
+### 3. Key Challenges Addressed
 
-### 4. Technical Implementation
-**Implementation Phases**
-This project has two parts—setting up weather edge stations and building the weather platform—each following 4 phases:
-- Build Theory and Draw Architecture: Research Raspberry Pi setup with ESP32 sensors and design the AWS serverless architecture (1 month pre-internship)
-- Calculate Price and Check Practicality: Use AWS Pricing Calculator to estimate costs and adjust if needed (Month 1).
-- Fix Architecture for Cost or Solution Fit: Tweak the design (e.g., optimize Lambda with Next.js) to stay cost-effective and usable (Month 2).
-- Develop, Test, and Deploy: Code the Raspberry Pi setup, AWS services with CDK/SDK, and Next.js app, then test and release to production (Months 2-3).
+**1. Security Risks from Direct Server Access**
 
-**Technical Requirements**
-- Weather Edge Station: Sensors (temperature, humidity, rainfall, wind speed), a microcontroller (ESP32), and a Raspberry Pi as the edge device. Raspberry Pi runs Raspbian, handles Docker for filtering, and sends 1 MB/day per station via MQTT over Wi-Fi.
-- Weather Platform: Practical knowledge of AWS Amplify (hosting Next.js), Lambda (minimal use due to Next.js), AWS Glue (ETL), S3 (two buckets), IoT Core (gateway and rules), and Cognito (5 users). Use AWS CDK/SDK to code interactions (e.g., IoT Core rules to S3). Next.js reduces Lambda workload for the fullstack web app.
+Opening SSH port 22 to the Internet can make the server a target for brute-force attacks. Storing static IAM Access Keys directly on an instance also creates security risks, especially if the server is compromised.
 
-### 5. Timeline & Milestones
-**Project Timeline**
-- Pre-Internship (Month 0): 1 month for planning and old station review.
-- Internship (Months 1-3): 3 months.
-    - Month 1: Study AWS and upgrade hardware.
-    - Month 2: Design and adjust architecture.
-    - Month 3: Implement, test, and launch.
-- Post-Launch: Up to 1 year for research.
+**2. Delayed Incident Response**
 
-### 6. Budget Estimation
-You can find the budget estimation on the [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01).  
-Or you can download the [Budget Estimation File](../attachments/budget_estimation.pdf).
+Problems such as high CPU usage or repeated failed login attempts can happen outside working hours. Administrators cannot always monitor the server 24/7 and respond immediately. An automated monitoring and response process is therefore needed.
 
-### Infrastructure Costs
-- AWS Services:
-    - AWS Lambda: $0.00/month (1,000 requests, 512 MB storage).
-    - S3 Standard: $0.15/month (6 GB, 2,100 requests, 1 GB scanned).
-    - Data Transfer: $0.02/month (1 GB inbound, 1 GB outbound).
-    - AWS Amplify: $0.35/month (256 MB, 500 ms requests).
-    - Amazon API Gateway: $0.01/month (2,000 requests).
-    - AWS Glue ETL Jobs: $0.02/month (2 DPUs).
-    - AWS Glue Crawlers: $0.07/month (1 crawler).
-    - MQTT (IoT Core): $0.08/month (5 devices, 45,000 messages).
+**3. Infrastructure Costs**
 
-Total: $0.7/month, $8.40/12 months
+When running an instance inside a Private Subnet, a NAT Gateway is commonly used to provide outbound Internet access. However, its monthly cost can be quite high for a small project or testing environment.
 
-- Hardware: $265 one-time (Raspberry Pi 5 and sensors).
+The project will use VPC Interface Endpoints to connect the EC2 instance to the required AWS services without deploying a NAT Gateway.
 
-### 7. Risk Assessment
-#### Risk Matrix
-- Network Outages: Medium impact, medium probability.
-- Sensor Failures: High impact, low probability.
-- Cost Overruns: Medium impact, low probability.
+### 4. Preliminary Solution Architecture
 
-#### Mitigation Strategies
-- Network: Local storage on Raspberry Pi with Docker.
-- Sensors: Regular checks and spares.
-- Cost: AWS budget alerts and optimization.
+The system will be deployed in the Singapore Region (`ap-southeast-1`) and will use five main AWS service groups:
 
-#### Contingency Plans
-- Revert to manual methods if AWS fails.
-- Use CloudFormation for cost-related rollbacks.
+- **Amazon VPC:**
+  - Create a VPC and Private Subnet to host the EC2 instance.
+  - Configure VPC Interface Endpoints to connect to the required AWS services.
+  - Use endpoints for SSM, CloudWatch Logs and CloudWatch Monitoring to avoid using a NAT Gateway.
 
-### 8. Expected Outcomes
-#### Technical Improvements: 
-Real-time data and analytics replace manual processes.  
-Scalable to 10-15 stations.
-#### Long-term Value
-1-year data foundation for AI research.  
-Reusable for future projects.
+- **Amazon EC2 & AWS Systems Manager (SSM):**
+  - EC2 will run the application and serve as the instance monitored by the system.
+  - SSM Session Manager will be used to access and manage the instance.
+  - SSH access will not be exposed directly to the Internet.
+
+- **Amazon CloudWatch:**
+  - Install CloudWatch Agent on EC2 to collect CPU, Memory and operating system logs.
+  - Send the collected data to CloudWatch Metrics and CloudWatch Logs.
+  - Configure CloudWatch Alarm to detect when monitored values exceed the defined thresholds.
+
+- **AWS Lambda:**
+  - Develop the function using Python and the `boto3` library.
+  - Receive events when CloudWatch Alarm changes to the `ALARM` state.
+  - Change the instance's Security Group to `Quarantine-SG` to isolate it.
+
+- **Amazon SNS:**
+  - Create an SNS Topic to receive notifications from the incident response process.
+  - Send email alerts to the administrator.
+
+![Preliminary Architecture Diagram](/images/2-proposal/architecture-overview.png)
+
+### 5. Implementation Plan & Timeline
+
+The project is planned to take six weeks and will be divided into four phases:
+
+**Phase 1: Research and Architecture Design (Week 7 – 8)**
+
+- Study the problem and identify the system requirements.
+- Research the AWS services needed for the project.
+- Design the network model and overall system architecture.
+- Create the architecture diagram using draw.io.
+- Output: Proposal document and `architecture.xml` file.
+
+**Phase 2: Infrastructure Setup and Monitoring Configuration (Week 9)**
+
+- Create the VPC and Private Subnet.
+- Configure the required VPC Endpoints.
+- Create IAM Roles and assign permissions to the AWS services.
+- Launch the EC2 instance and configure SSM.
+- Install CloudWatch Agent to collect system data.
+- Output: AWS infrastructure and basic monitoring functionality.
+
+**Phase 3: Automated Incident Response Development (Week 10)**
+
+- Develop the AWS Lambda function using Python.
+- Create an SNS Topic and configure the email subscription.
+- Set up CloudWatch Alarms.
+- Connect CloudWatch Alarm to Lambda to automate instance isolation.
+- Test each component to make sure the process works correctly.
+- Output: Automated instance isolation and email notification functionality.
+
+**Phase 4: Testing and Project Completion (Week 11 – 12)**
+
+- Simulate high CPU usage on the EC2 instance.
+- Test the detection of repeated failed SSH login attempts.
+- Check whether the Security Group is changed correctly.
+- Measure the time between incident detection and email notification.
+- Record a video showing the system in operation.
+- Write 03 technical blog posts and complete the bilingual report.
+- Output: Workshop website, demo video and final project report.
+
+### 6. Cost Estimation
+
+The project estimates the cost of running AWS services for 30 days in the Singapore Region (`ap-southeast-1`). The estimated prices are based on the planned configuration and the AWS Pricing Calculator.
+
+**1. Amazon EC2**
+
+- Instance: 1x `t3.micro`.
+- Running time: 730 hours/month.
+- Storage: 8GB EBS gp3.
+- Estimated Free Tier cost: $0.00 (if eligible and within the usage limit).
+- Estimated cost after Free Tier: $8.47/month.
+
+**2. Amazon VPC**
+
+- Configuration: 1 VPC, Subnets and Security Groups.
+- No NAT Gateway will be deployed.
+- Estimated cost for basic VPC components: $0.00/month.
+- VPC Interface Endpoints may incur additional charges depending on the number of endpoints and usage time.
+
+**3. Amazon CloudWatch**
+
+- Configuration: 5 Custom Metrics.
+- Number of alarms: 1 CloudWatch Alarm.
+- Expected log ingestion: 1GB/month.
+- Estimated Free Tier cost: $0.00 if within the free usage limit.
+- Estimated cost after Free Tier: $1.80/month.
+
+**4. AWS Lambda**
+
+- Expected executions: Around 100 invocations/month.
+- Memory allocation: 128MB.
+- Expected execution time: 1 second per invocation.
+- Estimated cost: $0.00/month if within the free usage limit.
+
+**5. Amazon SNS**
+
+- Expected notifications: Around 100 emails/month.
+- Estimated cost: $0.00/month based on the assumed free usage allowance.
+
+**Estimated Total Cost:**
+
+- With Free Tier benefits: Approximately $0.00/month based on the initial estimate.
+- Without Free Tier benefits: Approximately $10.27/month based on the initial estimate.
+
+The project will monitor AWS usage during implementation. Unused resources will be deleted after testing to avoid unnecessary charges.
+
+### 7. Risks & Mitigation Strategies
+
+**1. EC2 in Private Subnet Cannot Send Data to CloudWatch**
+
+- Impact: High.
+- Possible causes: Missing VPC Endpoints, incorrect Security Group rules or insufficient IAM permissions.
+- Mitigation:
+  - Check the required VPC Endpoints, including `monitoring`, `logs`, `ssm`, `ssmmessages` and `ec2messages`.
+  - Enable `Private DNS Name` for the endpoints.
+  - Check the Security Groups attached to EC2 and the endpoints.
+  - Verify the IAM Role attached to the EC2 instance.
+  - Check whether CloudWatch Agent is running correctly.
+
+**2. False Positive Alarms Isolate Healthy Instances**
+
+- Impact: Medium.
+- Possible causes: Monitoring thresholds are set too low, or CPU usage increases temporarily during normal server operations.
+- Mitigation:
+  - Adjust alarm thresholds based on normal resource usage.
+  - Set `Datapoints to Alarm` to `2 out of 2` so that two consecutive evaluation periods must detect an abnormal condition.
+  - Test different scenarios before enabling automatic isolation.
+
+**3. Unexpected AWS Charges After Testing**
+
+- Impact: Low.
+- Possible causes: AWS resources continue running after testing, or some service charges were not included in the initial cost estimate.
+- Mitigation:
+  - Set up AWS Budgets with an alert threshold of $1.00.
+  - Check usage costs regularly through AWS Billing.
+  - Delete EC2 instances, VPC Endpoints and other unused resources after the demo.
+  - Review active services to make sure they are no longer generating unnecessary charges.

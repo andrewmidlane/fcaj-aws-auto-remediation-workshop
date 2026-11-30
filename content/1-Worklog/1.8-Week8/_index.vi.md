@@ -1,59 +1,27 @@
 ---
 title: "Worklog Tuần 8"
-date: 2024-01-01
-weight: 1
+date: 2026-11-06
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 8:
+* Chốt đề tài Workshop cuối khóa: **"Hệ thống Giám sát Hạ tầng và Tự động Cô lập Sự cố trên AWS"**.
+* Phân tích bài toán thực tế, xác định phạm vi kỹ thuật và đối chiếu giải pháp với các trụ cột của **AWS Well-Architected Framework**.
+* Lập bảng dự toán chi phí chi tiết bằng công cụ **AWS Pricing Calculator** và hoàn thiện tài liệu **Proposal**.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Các công việc đã triển khai trong tuần này:
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--- | :--- | :--- | :--- | :--- |
+| 2 | - Khảo sát các bài toán vận hành thực tế của doanh nghiệp SME trên Cloud; xác định mục tiêu giảm thời gian phản ứng sự cố (MTTR) xuống dưới 60 giây.<br>- Liệt kê danh sách các dịch vụ AWS cốt lõi sẽ tích hợp vào kiến trúc. | 02/11/2026 | 02/11/2026 | <https://aws.amazon.com/architecture/well-architected/> |
+| 3 | - Đánh giá thiết kế giải pháp theo 4 trụ cột trọng tâm: **Security** (Zero Public IP, Least Privilege), **Reliability** (Managed Serverless), **Cost Optimization** (VPC Endpoints thay NAT GW) và **Operational Excellence**. | 03/11/2026 | 03/11/2026 | <https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html> |
+| 4 | - Sử dụng **AWS Pricing Calculator** (Region `ap-southeast-1`) để ước tính chi phí vận hành 30 ngày cho EC2 `t3.micro`, VPC Endpoints, CloudWatch, Lambda và SNS.<br>- Đối chiếu hạn mức AWS Free Tier để tối ưu chi phí thực hành về mức $0.00/tháng. | 04/11/2026 | 04/11/2026 | <https://calculator.aws/> |
+| 5 | - Lập kế hoạch triển khai chi tiết theo từng tuần (Timeline) và bảng phân tích rủi ro kỹ thuật kèm phương án giảm thiểu (Risk Mitigation). | 05/11/2026 | 05/11/2026 | Tài liệu hướng dẫn FCAJ |
+| 6 | - Biên soạn hoàn chỉnh nội dung **Proposal** song ngữ Anh – Việt, rà soát kỹ thuật ngữ chuyên ngành điện toán đám mây. | 06/11/2026 | 06/11/2026 | <https://cloudjourney.awsstudygroup.com/> |
 
 ### Kết quả đạt được tuần 8:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Xác định rõ phạm vi, tiêu chí đo lường thành công và kiến trúc tổng thể cho Workshop cuối khóa.
+* Hoàn thành bảng dự toán ngân sách minh bạch từ AWS Pricing Calculator ($0.00 trong Free Tier và ~$10.27/tháng sau Free Tier).
+* Hoàn thiện bản Proposal đạt chuẩn 7 mục bắt buộc của chương trình FCAJ.
