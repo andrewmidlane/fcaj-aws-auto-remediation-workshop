@@ -1,7 +1,7 @@
 ---
 title: "5.6 Live Product Demo"
 date: 2026-11-30
-weight: 6
+weight: 5
 pre: "<b>5.6 </b>"
 chapter: false
 ---

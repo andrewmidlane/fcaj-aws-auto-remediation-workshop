@@ -1,7 +1,7 @@
 ---
 title: "Báo cáo thực tập"
 date: 2026-11-28
-weight: 1
+weight: 7
 chapter: false
 ---
 
