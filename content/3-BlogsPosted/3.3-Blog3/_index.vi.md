@@ -6,7 +6,7 @@ pre: "<b>3.3 </b>"
 chapter: false
 ---
 
-* **Link bài đăng gốc trên AWS Study Group:** [Xem bài viết trên Facebook Group]()
+* **Link bài đăng gốc trên AWS Study Group:** [Xem bài viết trên Facebook Group](https://www.facebook.com/groups/660548818043427/pending_posts/2354594671972158/?__cft__[0]=AZjkdgne3gma4X1WG1WLyBAHsCEHJxHnPdCRZH3aPFScIeZMokdeOG43-_1aSg5FLrP0NeS25dQwFiwiv4sltPrLQ5Ngzs-Q76dOGqXRoYKinSaaP9tUOoTNHBQHX5WZHILvjTPvfaeAseTR&__tn__=%2CO%2CP-R)
 
 ### Tối ưu hóa Chi phí Mạng trên AWS: Sử dụng VPC Endpoints Thay cho NAT Gateway
 

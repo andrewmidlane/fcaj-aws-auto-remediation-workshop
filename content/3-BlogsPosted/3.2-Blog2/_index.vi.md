@@ -6,7 +6,7 @@ pre: "<b>3.2 </b>"
 chapter: false
 ---
 
-* **Link bài đăng gốc trên AWS Study Group:** [Xem bài viết trên Facebook Group]()
+* **Link bài đăng gốc trên AWS Study Group:** [Xem bài viết trên Facebook Group](https://www.facebook.com/groups/awsstudygroupfcj/posts/2354591841972441/?__cft__[0]=AZib6mVsbM9wZ567_OjxfswNSJbPBUCjKOVBM9a3yyk_otkC30rsuX8eCGT_6unt-jixghBa9sUrqAuZfsIVtaaQ3O-KzTogsm1xXkvBXuJ0hfbA-tpTagc-9CMlN9Yzdn-EILSpB13QFVyU&__tn__=%2CO%2CP-R)
 
 ### Tự động hóa Phản ứng Sự cố: Từ Giám sát RAM/CPU với CloudWatch Agent đến Cô lập EC2 trong 60 Giây
 

@@ -6,7 +6,7 @@ pre: "<b>3.1 </b>"
 chapter: false
 ---
 
-* **Link bài đăng gốc trên AWS Study Group:** [Xem bài viết trên Facebook Group](https://www.facebook.com/groups/awsstudygroupfcj/posts/2354591841972441/?__cft__[0]=AZhfKZKO2nJG7iBjxg-UQ-0yY9E9DB0wDnZ9ivrH6E1dAeTN7LGwpqriun3WaC4E1YFF1-GJz1GQeZu72Q8cKXWDorGFQEPflBf-ykflJmeb_1ryiFbxld2hHObeKcPPtevOGIMa1wx42h85&__tn__=%2CO%2CP-R)
+* **Link bài đăng gốc trên AWS Study Group:** [Xem bài viết trên Facebook Group](https://www.facebook.com/groups/awsstudygroupfcj/posts/2354588518639440/?__cft__[0]=AZhqQE5YnZjGQ-Jlszkl1L04Icqoed9VIqMy3ryBkv-dxNd4e2iLJltIE1S8H1IUKrS01l7U17um_fyWMDZxCkCYmju6E4xH547pXWbVmqdYqmrHSQmzFLMLUXp3p1Hp8IhTnTMkaXNioJMX&__tn__=%2CO%2CP-R)
 
 ### Thay thế Bastion Host và Cổng SSH Truyền thống bằng AWS Systems Manager Session Manager
 

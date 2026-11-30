@@ -6,7 +6,7 @@ pre: "<b>3.2 </b>"
 chapter: false
 ---
 
-* **Original Post on AWS Study Group:** [View Post on Facebook Group]()
+* **Original Post on AWS Study Group:** [View Post on Facebook Group](https://www.facebook.com/groups/awsstudygroupfcj/posts/2354591841972441/?__cft__[0]=AZib6mVsbM9wZ567_OjxfswNSJbPBUCjKOVBM9a3yyk_otkC30rsuX8eCGT_6unt-jixghBa9sUrqAuZfsIVtaaQ3O-KzTogsm1xXkvBXuJ0hfbA-tpTagc-9CMlN9Yzdn-EILSpB13QFVyU&__tn__=%2CO%2CP-R)
 
 ### Automating Incident Response: From CloudWatch Agent Telemetry to EC2 Isolation in 60 Seconds
 
