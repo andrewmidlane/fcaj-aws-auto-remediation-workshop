@@ -76,7 +76,7 @@ Hệ thống dự kiến triển khai tại Region Singapore (`ap-southeast-1`) 
   - Tạo SNS Topic để nhận thông báo từ quy trình xử lý.
   - Gửi email cảnh báo đến địa chỉ email của quản trị viên.
 
-![Sơ đồ kiến trúc sơ bộ](../images/2-Proposal/architecture-overview.png)
+![Sơ đồ kiến trúc sơ bộ](../../images/2-Proposal/architecture-overview.png)
 
 ### 5. Kế hoạch & Timeline thực hiện
 

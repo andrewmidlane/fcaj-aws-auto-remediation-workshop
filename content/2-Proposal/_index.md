@@ -78,7 +78,7 @@ The system will be deployed in the Singapore Region (`ap-southeast-1`) and will 
   - Create an SNS Topic to receive notifications from the incident response process.
   - Send email alerts to the administrator.
 
-![Preliminary Architecture Diagram](../images/2-Proposal/architecture-overview.png)
+![Preliminary Architecture Diagram](../images/2-proposal/architecture-overview.png)
 
 ### 5. Implementation Plan & Timeline
 

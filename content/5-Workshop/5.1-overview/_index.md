@@ -8,7 +8,7 @@ chapter: false
 
 ### 1. Architecture Diagram and Data Flow
 
-![Architecture Diagram](/images/5-workshop/architecture-detail.png)
+![Architecture Diagram](../../images/5-workshop/architecture-detail.png)
 
 1. **Telemetry Collection:** CloudWatch Agent is installed on the EC2 instance inside the Private Subnet. It collects system metrics such as CPU usage, memory, and system logs every 60 seconds. The collected data is sent to CloudWatch through VPC Interface Endpoints (`monitoring`, `logs`) without requiring direct Internet access.
 

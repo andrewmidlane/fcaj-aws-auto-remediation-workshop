@@ -8,7 +8,7 @@ chapter: false
 
 ### 1. Sơ đồ kiến trúc và luồng dữ liệu (Data Flow)
 
-![Sơ đồ kiến trúc chi tiết](/images/5-workshop/architecture-detail.png)
+![Sơ đồ kiến trúc chi tiết](../../../images/5-workshop/architecture-detail.png)
 
 1. **Thu thập dữ liệu (Telemetry Collection):** CloudWatch Agent được cài đặt trên EC2 trong Private Subnet để thu thập các thông số như CPU, RAM và log hệ thống sau mỗi 60 giây. Dữ liệu được gửi đến CloudWatch thông qua VPC Interface Endpoints (`monitoring`, `logs`), không cần đi qua Internet.
 
