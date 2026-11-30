@@ -1,5 +1,5 @@
 ---
-title: "5.5 Dọn dẹp tài nguyên"
+title: "Dọn dẹp tài nguyên"
 date: 2026-11-30
 weight: 5
 pre: "<b>5.5 </b>"

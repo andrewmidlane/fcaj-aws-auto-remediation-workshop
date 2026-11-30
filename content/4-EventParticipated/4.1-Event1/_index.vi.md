@@ -1,5 +1,5 @@
 ---
-title: "4.1 Buildrathon Kickoff: Code The Future With CMC Global"
+title: "Buildrathon Kickoff: Code The Future With CMC Global"
 date: 2026-09-26
 weight: 1
 pre: "<b>4.1 </b>"

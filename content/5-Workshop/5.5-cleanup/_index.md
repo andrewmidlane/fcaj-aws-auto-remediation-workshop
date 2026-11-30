@@ -1,5 +1,5 @@
 ---
-title: "5.5 Resource Clean-up"
+title: "Resource Clean-up"
 date: 2026-11-30
 weight: 5
 pre: "<b>5.5 </b>"

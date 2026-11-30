@@ -1,5 +1,5 @@
 ---
-title: "5.3 Các bước triển khai"
+title: "Các bước triển khai"
 date: 2026-11-29
 weight: 3
 pre: "<b>5.3 </b>"

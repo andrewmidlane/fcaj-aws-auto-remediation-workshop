@@ -1,5 +1,5 @@
 ---
-title: "5.3 Step-by-Step Implementation"
+title: "Step-by-Step Implementation"
 date: 2026-11-30
 weight: 3
 pre: "<b>5.3 </b>"

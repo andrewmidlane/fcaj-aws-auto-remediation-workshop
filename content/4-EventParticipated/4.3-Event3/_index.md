@@ -1,5 +1,5 @@
 ---
-title: "4.3 Cloud Mastery: Building & Deploying AI Agents on AWS (FCAJ x FPT University)"
+title: "Cloud Mastery: Building & Deploying AI Agents on AWS (FCAJ x FPT University)"
 date: 2026-10-25
 weight: 3
 pre: "<b>4.3 </b>"

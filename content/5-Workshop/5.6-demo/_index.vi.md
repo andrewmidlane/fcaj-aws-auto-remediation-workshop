@@ -1,5 +1,5 @@
 ---
-title: "5.6 Sản phẩm Demo thực tế"
+title: "Sản phẩm Demo thực tế"
 date: 2026-11-30
 weight: 6
 pre: "<b>5.6 </b>"

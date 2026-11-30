@@ -1,5 +1,5 @@
 ---
-title: "5.4 Kiểm thử & Đo lường"
+title: "Kiểm thử & Đo lường"
 date: 2026-11-30
 weight: 4
 pre: "<b>5.4 </b>"

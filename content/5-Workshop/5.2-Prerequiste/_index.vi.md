@@ -1,5 +1,5 @@
 ---
-title: "5.2 Điều kiện tiên quyết"
+title: "Điều kiện tiên quyết"
 date: 2026-11-29
 weight: 2
 pre: "<b>5.2 </b>"

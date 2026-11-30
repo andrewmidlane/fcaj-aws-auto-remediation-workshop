@@ -1,5 +1,5 @@
 ---
-title: "5.1 Overview & Architecture"
+title: "Overview & Architecture"
 date: 2026-11-29
 weight: 1
 pre: "<b>5.1 </b>"

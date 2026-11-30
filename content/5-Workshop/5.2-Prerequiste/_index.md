@@ -1,5 +1,5 @@
 ---
-title: "5.2 Prerequisites"
+title: "Prerequisites"
 date: 2026-11-29
 weight: 2
 pre: "<b>5.2 </b>"

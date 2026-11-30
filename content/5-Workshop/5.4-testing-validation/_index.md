@@ -1,5 +1,5 @@
 ---
-title: "5.4 Testing & Validation"
+title: "Testing & Validation"
 date: 2026-11-30
 weight: 4
 pre: "<b>5.4 </b>"

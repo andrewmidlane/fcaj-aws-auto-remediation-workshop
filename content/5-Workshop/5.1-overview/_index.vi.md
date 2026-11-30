@@ -1,5 +1,5 @@
 ---
-title: "5.1 Tổng quan & Kiến trúc"
+title: "Tổng quan & Kiến trúc"
 date: 2026-11-29
 weight: 1
 pre: "<b>5.1 </b>"

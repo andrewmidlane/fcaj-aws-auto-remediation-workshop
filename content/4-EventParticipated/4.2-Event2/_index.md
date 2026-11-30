@@ -1,5 +1,5 @@
 ---
-title: "4.2 AWS Cloud and AI Day (Hanoi Livestream & HCMC Watch Party)"
+title: "AWS Cloud and AI Day (Hanoi Livestream & HCMC Watch Party)"
 date: 2026-09-29
 weight: 2
 pre: "<b>4.2 </b>"
