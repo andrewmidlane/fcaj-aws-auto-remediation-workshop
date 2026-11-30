@@ -1,31 +1,26 @@
 ---
-title: "Blog 3"
-date: 2024-01-01
-weight: 1
+title: "Network Cost Optimization with VPC Endpoints"
+date: 2026-11-30
+weight: 3
+pre: "<b>3.3 </b>"
 chapter: false
-pre: " <b> 3.3. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# SESSION POLICIES IN AMAZON EKS POD IDENTITY
+* **Original Post on AWS Study Group:** [View Post on Facebook Group]()
 
-Amazon EKS Pod Identity has recently added the session policies feature, allowing you to narrow IAM permissions flexibly and precisely for each pod without needing to create many separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+### AWS Network Cost Optimization: Leveraging VPC Endpoints Instead of NAT Gateways
 
-Key points to know:
+![VPC Endpoints vs. NAT Gateway Architecture](../../images/3-blogs/blog3-vpce.png)
 
-* A session policy is an inline IAM policy specified when creating or updating a Pod Identity association.
-* Effective permissions = intersection between the IAM role permissions and the session policy → the session policy can only narrow permissions, not expand them.
-* Helps avoid over-permissioning when reusing a single IAM role for multiple workloads with different needs.
-* Supports both same-account and cross-account (via IAM role chaining).
-* Significantly reduces the number of IAM roles that need to be managed, helping avoid hitting IAM quota limits in large clusters.
-* Easily configured through the AWS Management Console, AWS CLI, or AWS SDK when creating an association between a Kubernetes ServiceAccount and an IAM role.
+#### 1. The Cost Overhead of NAT Gateways
+When placing EC2 instances inside an isolated Private Subnet, engineers commonly deploy a NAT Gateway in a Public Subnet to allow outbound access to AWS service APIs. In the Singapore Region (`ap-southeast-1`), a single NAT Gateway costs `$0.045/hour` (~`$32.40/month` in fixed hourly charges alone, plus `$0.045/GB` data processing), creating significant baseline overhead for lab and lightweight workloads.
 
-This feature is especially useful when you have many applications running on the same IAM role but need different permission restrictions (for example: one pod only reads a specific S3 bucket, another pod only calls certain APIs).
+#### 2. Replacing NAT Gateways with AWS VPC Endpoints
+AWS VPC Endpoints route traffic directly from your Private Subnet to AWS services over the internal AWS network backbone without traversing the public Internet:
 
-...Image...
+* **Gateway Endpoints (`$0.00` Free):** Supported for **Amazon S3** and **Amazon DynamoDB** by injecting a managed prefix list into the Private Subnet Route Table. Because Amazon Linux 2023 package repositories (`yum`/`dnf`) are hosted on regional S3 buckets, attaching a free S3 Gateway Endpoint allows private EC2 instances to run `sudo yum update -y` at zero networking cost.
+* **Interface Endpoints (AWS PrivateLink):** Provision Elastic Network Interfaces (ENIs) with private IP addresses directly inside your Private Subnet for services such as Systems Manager (`ssm`, `ssmmessages`, `ec2messages`) and CloudWatch (`monitoring`, `logs`).
 
-...Link...
-
-...Guide...
+#### 3. Architectural Decision Guide
+* **Choose VPC Endpoints** when private workloads only communicate with specific AWS services or strict compliance prohibits traffic from touching the public Internet.
+* **Choose a NAT Gateway** when private workloads must reach external third-party APIs, payment gateways, or public package registries outside AWS.

@@ -1,26 +1,21 @@
 ---
-title: "Tối ưu chi phí mạng với VPC Endpoints"
+title: "Các bài Blogs đã đăng"
 date: 2026-11-30
 weight: 3
-pre: "<b>3.3 </b>"
+pre: "<b>3. </b>"
 chapter: false
 ---
 
-* **Link bài đăng gốc trên AWS Study Group:** [Xem bài viết trên Facebook Group]()
+Trong quá trình thực tập tại chương trình **AWS First Cloud AI Journey (FCAJ)**, mình đã viết và chia sẻ chuỗi 03 bài viết kỹ thuật chuyên sâu trên cộng đồng **AWS Study Group**. Nội dung các bài viết tổng hợp lại kinh nghiệm thực tế về bảo mật hạ tầng, giám sát hệ thống và tối ưu hóa chi phí mạng được áp dụng trực tiếp trong bài Workshop cuối khóa.
 
-### Tối ưu hóa Chi phí Mạng trên AWS: Sử dụng VPC Endpoints Thay cho NAT Gateway
+### Danh sách các bài viết đã chia sẻ
 
-![So sánh VPC Endpoints và NAT Gateway](../../images/3-blogs/blog3-vpce.png)
+| STT | Tiêu đề bài viết | Dịch vụ AWS trọng tâm | Nội dung cốt lõi |
+| :--- | :--- | :--- | :--- |
+| **3.1** | [Quản trị EC2 an toàn với SSM Session Manager](3.1-blog1/) | AWS Systems Manager, IAM, VPC Interface Endpoints | Loại bỏ IP Public, Bastion Host và đóng hoàn toàn cổng SSH `22` |
+| **3.2** | [Giám sát OS-level & Tự động Cô lập Sự cố](3.2-blog2/) | CloudWatch Agent, EventBridge, AWS Lambda, SNS | Thu thập chỉ số RAM/CPU bên trong OS và tự động cách ly EC2 trong `< 60 giây` |
+| **3.3** | [Tối ưu chi phí mạng với VPC Endpoints](3.3-blog3/) | Amazon VPC, S3 Gateway Endpoint, PrivateLink | Thay thế NAT Gateway tốn kém bằng Gateway Endpoint miễn phí và kết nối nội bộ |
 
-#### 1. Bài toán chi phí của NAT Gateway
-Khi đặt các máy chủ EC2 trong Private Subnet để cách ly khỏi Internet, giải pháp phổ biến thường được nghĩ tới là dựng một NAT Gateway ở Public Subnet. Tuy nhiên, tại Region Singapore (`ap-southeast-1`), một NAT Gateway tiêu tốn khoảng `$0.045/giờ` (~`$32.40/tháng` chi phí cố định, chưa bao gồm `$0.045/GB` lưu lượng xử lý), gây lãng phí lớn cho các môi trường lab hoặc hệ thống quy mô vừa và nhỏ.
-
-#### 2. Giải pháp thay thế với AWS VPC Endpoints
-VPC Endpoints cho phép kết nối trực tiếp từ Private Subnet tới các dịch vụ AWS thông qua mạng xương sống nội bộ mà không cần đi qua Internet công cộng:
-
-* **Gateway Endpoints (Hoàn toàn miễn phí `$0.00`):** Hỗ trợ **Amazon S3** và **Amazon DynamoDB** thông qua cơ chế tự động thêm bản ghi định tuyến (Prefix List) vào Route Table. Do kho gói phần mềm (`yum`/`dnf`) của Amazon Linux 2023 được lưu trữ trên S3 theo từng Region, chỉ cần gắn S3 Gateway Endpoint miễn phí là EC2 trong Private Subnet có thể chạy `sudo yum update -y` mượt mà mà không tốn phí mạng.
-* **Interface Endpoints (AWS PrivateLink):** Khởi tạo các card mạng nội bộ (ENI) mang IP riêng ngay trong Private Subnet cho các dịch vụ như Systems Manager (`ssm`, `ssmmessages`, `ec2messages`) và CloudWatch (`monitoring`, `logs`).
-
-#### 3. Nguyên tắc lựa chọn trong thực tế
-* **Dùng VPC Endpoints** khi máy chủ chỉ cần giao tiếp nội bộ với một số dịch vụ AWS cố định hoặc hệ thống yêu cầu tuân thủ bảo mật nghiêm ngặt (dữ liệu không đi qua Internet).
-* **Dùng NAT Gateway** khi ứng dụng trong Private Subnet bắt buộc phải gọi ra các API bên thứ ba ngoài Internet (như cổng thanh toán, webhook, GitHub/DockerHub công cộng).
+### Giá trị chia sẻ tới cộng đồng
+* **Đối tượng hướng tới:** Các bạn sinh viên, thực tập sinh và kỹ sư hệ thống đang tìm hiểu về kiến trúc AWS chuẩn **Well-Architected Framework**.
+* **Tài nguyên đính kèm:** Mỗi bài đăng đều đi kèm sơ đồ kiến trúc Dark Mode vẽ bằng draw.io, các bước cấu hình thực tế và lưu ý xử lý lỗi trong quá trình triển khai tại Region Singapore (`ap-southeast-1`).
