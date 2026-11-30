@@ -17,4 +17,4 @@ chapter: false
   * Thực hành thiết kế luồng xử lý tự động giữa AI Agent và các dịch vụ backend thông qua API, đồng thời thảo luận về kiểm soát quyền hạn (IAM) và chi phí vận hành khi đưa AI Agent vào thực tế.
 * **Bài học rút ra & Đóng góp cá nhân:** Mở rộng góc nhìn về tự động hóa thông minh — kết hợp tư duy định tuyến sự kiện (Event-driven) và thực thi hành động tự động (Action Groups / Lambda) để ứng dụng linh hoạt vào cả bài toán vận hành hạ tầng Cloud lẫn phát triển ứng dụng AI thế hệ mới.
 * **Hình ảnh check-in minh chứng:**
-  ![Check-in Cloud Mastery FCAJ x FPT University](/images/4-events/event3-checkin.jpg)
+  ![Check-in Cloud Mastery FCAJ x FPT University](../../../images/4-events/event3-checkin.jpg)

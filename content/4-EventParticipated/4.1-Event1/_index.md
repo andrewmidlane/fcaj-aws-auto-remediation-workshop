@@ -19,4 +19,4 @@ chapter: false
   * Gained practical insights from CMC Global's Tech Lead and FCAJ Program Managers on solution architecture, effective teamwork, and enterprise engineering standards.
 * **Lessons Learned & Personal Reflection:** Shifted my mindset from merely learning individual AWS services to engineering end-to-end products that solve real-world operational problems, laying the foundation for my capstone automated security remediation workshop.
 * **Check-in Verification Photo:**
-  ![Check-in Buildrathon Kickoff](/images/4-events/event1-checkin.jpg)
+![Check-in Buildrathon Kickoff](../../images/4-events/event1-checkin.jpg)

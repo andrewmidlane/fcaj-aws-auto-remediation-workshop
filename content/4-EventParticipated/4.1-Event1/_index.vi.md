@@ -19,4 +19,4 @@ chapter: false
   * Lắng nghe chia sẻ kinh nghiệm thực chiến từ Tech Lead CMC Global và đội ngũ Program Manager FCAJ về cách xây dựng giải pháp tối ưu, làm việc nhóm hiệu quả và tiêu chuẩn kỹ thuật trong môi trường doanh nghiệp.
 * **Bài học rút ra & Đóng góp cá nhân:** Chuyển dịch tư duy từ việc học lý thuyết các dịch vụ AWS sang tư duy thiết kế và xây dựng sản phẩm hoàn chỉnh giải quyết bài toán thực tế, tạo tiền đề cho việc định hình kiến trúc tự động hóa bảo mật trong bài Workshop cuối khóa.
 * **Hình ảnh check-in minh chứng:**
-  ![Check-in Buildrathon Kickoff](/images/4-events/event1-checkin.jpg)
+![Check-in Buildrathon Kickoff](../../../images/4-events/event1-checkin.jpg)

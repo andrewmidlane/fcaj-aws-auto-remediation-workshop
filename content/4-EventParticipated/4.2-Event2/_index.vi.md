@@ -19,4 +19,4 @@ chapter: false
   * Tìm hiểu sâu về bảo mật hạ tầng đám mây (AWS Cloud Security), tự động hóa vận hành và hiện đại hóa ứng dụng (Application Modernization) thông qua hơn 30 phiên chia sẻ chuyên sâu và các câu chuyện triển khai thực tế tại Việt Nam.
 * **Bài học rút ra & Đóng góp cá nhân:** Nắm bắt tư duy thiết kế hệ thống hướng sự kiện (Event-Driven) và các tiêu chuẩn bảo mật chủ động được chia sẻ trong phiên Keynote của Dr. Werner Vogels, từ đó áp dụng trực tiếp vào việc xây dựng cơ chế tự động phát hiện và cô lập sự cố EC2 trong bài Workshop cuối khóa.
 * **Hình ảnh check-in minh chứng:**
-  ![Check-in AWS Cloud and AI Day](/images/4-events/event2-checkin.jpg)
+  ![Check-in AWS Cloud and AI Day](../../../images/4-events/event2-checkin.jpg)
