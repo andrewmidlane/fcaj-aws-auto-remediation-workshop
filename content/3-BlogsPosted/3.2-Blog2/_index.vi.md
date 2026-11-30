@@ -1,31 +1,29 @@
 ---
-title: "Blog 2"
-date: 2024-01-01
-weight: 1
+title: "Giám sát OS-level & Tự động Cô lập Sự cố"
+date: 2026-11-30
+weight: 2
+pre: "<b>3.2 </b>"
 chapter: false
-pre: " <b> 3.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-# SESSION POLICIES TRONG AMAZON EKS POD IDENTITY
+* **Link bài đăng gốc trên AWS Study Group:** [Xem bài viết trên Facebook Group]()
 
-Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
+### Tự động hóa Phản ứng Sự cố: Từ Giám sát RAM/CPU với CloudWatch Agent đến Cô lập EC2 trong 60 Giây
 
-Các điểm chính cần nắm:
+![Kiến trúc Giám sát & Cô lập Sự cố tự động](../../images/3-blogs/blog2-cloudwatch.png)
 
-* Session policy là một IAM policy inline được chỉ định khi tạo hoặc cập nhật Pod Identity association.
-* Quyền hiệu quả = intersection (giao) giữa permissions của IAM role và session policy → session policy chỉ có thể thu hẹp, không thể mở rộng quyền.
-* Giúp tránh tình trạng over-permissioning khi reuse chung một IAM role cho nhiều workloads có nhu cầu khác nhau.
-* Hỗ trợ cả same-account và cross-account (qua IAM role chaining).
-* Giảm đáng kể số lượng IAM roles cần quản lý, tránh chạm giới hạn quota IAM trong cluster lớn.
-* Cấu hình dễ dàng qua AWS Management Console, AWS CLI hoặc AWS SDK khi tạo association giữa Kubernetes ServiceAccount và IAM role.
+#### 1. Tại sao CloudWatch mặc định không hiển thị chỉ số RAM?
+Các chỉ số giám sát mặc định của EC2 (`CPUUtilization`, `NetworkIn`, `DiskReadOps`) được AWS thu thập từ tầng ảo hóa (Hypervisor). Vì ranh giới bảo mật cô lập tuyệt đối giữa hạ tầng đám mây và hệ điều hành khách, Hypervisor không được phép đọc sâu vào vùng nhớ bên trong OS.
 
-Tính năng này đặc biệt hữu ích khi bạn có nhiều ứng dụng chạy trên cùng một IAM role nhưng cần giới hạn quyền khác nhau (ví dụ: một pod chỉ đọc S3 bucket cụ thể, pod khác chỉ gọi một số API nhất định).
+Việc cài đặt **Amazon CloudWatch Agent** lên máy chủ Amazon Linux 2023 giúp thu thập đầy đủ các chỉ số OS-level (`mem_used_percent`, `disk_used_percent`, `cpu_usage_user`) đẩy về Namespace `CWAgent`, đồng thời tập trung nhật ký `/var/log/messages` lên CloudWatch Logs.
 
-...Hình ảnh...
+#### 2. Kiến trúc tự động cô lập sự cố (Event-Driven Auto-Remediation)
+Thay vì chỉ gửi email cảnh báo và chờ con người xử lý thủ công, hệ thống thực hiện phản ứng tự động qua 4 bước:
+* **Thu thập dữ liệu:** CloudWatch Agent gửi chỉ số định kỳ 60 giây/lần qua VPC Interface Endpoints (`monitoring` và `logs`), đảm bảo lưu lượng không đi ra Internet.
+* **Phát hiện bất thường:** CloudWatch Alarm theo dõi chỉ số `cpu_usage_user` và chuyển sang trạng thái `IN ALARM` ngay khi vượt ngưỡng `75%`.
+* **Điều phối sự kiện:** Amazon EventBridge bắt sự kiện `CloudWatch Alarm State Change` và kích hoạt hàm **AWS Lambda (Python 3.12)**.
+* **Cô lập & Cảnh báo:** Với IAM Role quyền tối thiểu (`ec2:ModifyInstanceAttribute`, `sns:Publish`), Lambda gỡ bỏ Security Group hiện tại của EC2 và thay thế bằng `Quarantine-SG` (chặn 100% Inbound lẫn Outbound), đồng thời gửi email khẩn cấp qua **Amazon SNS**.
 
-...Link...
-
-...Hướng dẫn...
+#### 3. Kinh nghiệm triển khai thực tế
+* **Thiết lập vòng đời Log (Log Retention):** Nên chỉnh thời gian lưu trữ trên CloudWatch Logs về 7 hoặc 14 ngày cho môi trường lab để tránh phát sinh chi phí lưu trữ ngoài ý muốn.
+* **Bảo toàn hiện trường điều tra (Forensics):** Việc cô lập bằng Security Group giúp ngắt kết nối mạng ngay lập tức nhưng vẫn giữ nguyên trạng thái ổ đĩa và bộ nhớ phục vụ phân tích nguyên nhân gốc rễ.

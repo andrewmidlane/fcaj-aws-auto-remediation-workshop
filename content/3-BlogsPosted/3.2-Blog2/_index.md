@@ -1,31 +1,29 @@
 ---
-title: "Blog 2"
-date: 2024-01-01
-weight: 1
+title: "OS Telemetry & Automated Incident Isolation"
+date: 2026-11-30
+weight: 2
+pre: "<b>3.2 </b>"
 chapter: false
-pre: " <b> 3.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# SESSION POLICIES IN AMAZON EKS POD IDENTITY
+* **Original Post on AWS Study Group:** [View Post on Facebook Group]()
 
-Amazon EKS Pod Identity has recently added the session policies feature, allowing you to narrow IAM permissions flexibly and precisely for each pod without needing to create many separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+### Automating Incident Response: From CloudWatch Agent Telemetry to EC2 Isolation in 60 Seconds
 
-Key points to know:
+![CloudWatch Agent & Auto-Remediation Architecture](../../images/3-blogs/blog2-cloudwatch.png)
 
-* A session policy is an inline IAM policy specified when creating or updating a Pod Identity association.
-* Effective permissions = intersection between the IAM role permissions and the session policy → the session policy can only narrow permissions, not expand them.
-* Helps avoid over-permissioning when reusing a single IAM role for multiple workloads with different needs.
-* Supports both same-account and cross-account (via IAM role chaining).
-* Significantly reduces the number of IAM roles that need to be managed, helping avoid hitting IAM quota limits in large clusters.
-* Easily configured through the AWS Management Console, AWS CLI, or AWS SDK when creating an association between a Kubernetes ServiceAccount and an IAM role.
+#### 1. Why Default CloudWatch Metrics Exclude Memory Usage
+Default EC2 metrics (`CPUUtilization`, `NetworkIn`, `DiskReadOps`) are collected at the hypervisor layer. Because AWS enforces strict tenant isolation between the underlying infrastructure and the guest operating system, the hypervisor cannot inspect internal OS memory allocation (`RAM`) or file-system usage.
 
-This feature is especially useful when you have many applications running on the same IAM role but need different permission restrictions (for example: one pod only reads a specific S3 bucket, another pod only calls certain APIs).
+Installing the **Amazon CloudWatch Agent** inside Amazon Linux 2023 bridges this visibility gap by collecting OS-level metrics (`mem_used_percent`, `disk_used_percent`, `cpu_usage_user`) under the `CWAgent` namespace and streaming `/var/log/messages` centrally to CloudWatch Logs.
 
-...Image...
+#### 2. Event-Driven Auto-Remediation Architecture
+Instead of relying on manual intervention after an alert fires, this architecture automates containment in four stages:
+* **Telemetry Ingestion:** CloudWatch Agent pushes metrics every 60 seconds through VPC Interface Endpoints (`monitoring` and `logs`) without traversing the public Internet.
+* **Anomaly Detection:** A CloudWatch Alarm evaluates `cpu_usage_user` and transitions from `OK` to `IN ALARM` when utilization exceeds `75%`.
+* **Event Orchestration:** Amazon EventBridge matches the `CloudWatch Alarm State Change` event and triggers an **AWS Lambda (Python 3.12)** function.
+* **Containment & Alerting:** Using a least-privilege IAM execution role (`ec2:ModifyInstanceAttribute`, `sns:Publish`), Lambda swaps the instance's active Security Group with `Quarantine-SG` (blocking 100% of ingress and egress traffic) and dispatches an email alert via **Amazon SNS**.
 
-...Link...
-
-...Guide...
+#### 3. Practical Best Practices
+* **Configure Log Retention:** Set CloudWatch Log Group retention to 7 or 14 days in lab environments to prevent unbounded storage charges.
+* **Preserve Forensic Evidence:** Isolating the EC2 instance via Security Group replacement cuts off network spread immediately while keeping disk and memory state intact for root-cause analysis.
