@@ -1,40 +1,39 @@
 ---
-title: "Báo cáo thực tập"
-date: 2026-11-28
-weight: 7
+title: "Báo cáo Thực tập"
+date: 2026-11-30
+weight: 1
 chapter: false
 ---
 
-# Báo cáo thực tập
-### Thông tin sinh viên:
-&emsp; **Họ và tên:** Võ Quang Khải 
+# Báo cáo Thực tập
 
-&emsp; **Số điện thoại:** 0839761368
+### Thông tin Sinh viên:
+&emsp; **Họ và tên:** Võ Quang Khải
 
-&emsp; **Email:** quangkhaiqt1308@gmail.com 
+&emsp; **Số điện thoại:** 0839761368 
 
-&emsp; **Trường:** Đại học FPT 
+&emsp; **Email:** quangkhaiqt1308@gmail.com
 
-&emsp; **Ngành:** An toàn thông tin 
+&emsp; **Trường Đại học:** Đại học FPT (FPT University)
+
+&emsp; **Chuyên ngành:** An toàn thông tin (Information Assurance)
 
 &emsp; **Lớp:** AWS082026
 
-&emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
+&emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Việt Nam
 
-&emsp; **Vị trí thực tập:** Cloud Infrastructure & Security Intern
+&emsp; **Vị trí thực tập:** Thực tập sinh Hạ tầng Đám mây & Bảo mật (Cloud Infrastructure & Security Intern)
 
-&emsp; **Thời gian thực tập:** Từ ngày 12/08/2025 đến ngày 12/11/2025
+&emsp; **Thời gian thực tập:** Từ 14/09/2026 đến 14/12/2026
 
-![Ảnh đại diện của bạn](/images/avatar.png)
+![Ảnh đại diện](../images/avatar.png)
 
+### Nội dung Báo cáo
 
-
-### Nội dung báo cáo
-
-1.  [Worklog](1-Worklog/)
-2.  [Proposal](2-Proposal/)
-3.  [Các bài blogs đã đăng](3-BlogsPosted/)
-4.  [Các events đã tham gia](4-EventParticipated/)
-5.  [Workshop](5-Workshop/)
-6.  [Tự đánh giá](6-Self-evaluation/)
-7.  [Chia sẻ, đóng góp ý kiến](7-Feedback/)
+1.  [Nhật ký công việc (Worklog)](1-worklog/)
+2.  [Đề xuất giải pháp (Proposal)](2-proposal/)
+3.  [Các bài Blog đã đăng (Blogs Posted)](3-blogsposted/)
+4.  [Các sự kiện đã tham gia (Events Participated)](4-eventparticipated/)
+5.  [Workshop](5-workshop/)
+6.  [Tự đánh giá (Self-evaluation)](6-self-evaluation/)
+7.  [Chia sẻ và Đóng góp ý kiến (Sharing and Feedback)](7-feedback/)
